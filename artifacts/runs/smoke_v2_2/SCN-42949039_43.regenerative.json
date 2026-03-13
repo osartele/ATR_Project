@@ -1,0 +1,65 @@
+{
+  "run_id": "RUN-SCN-42949039_43-regenerative",
+  "scenario_id": "SCN-42949039_43",
+  "pair_id": "42949039_43",
+  "approach": "regenerative",
+  "evolution_family": "COLLAB_PROTOCOL",
+  "attempts_used": 2,
+  "wall_clock_seconds": 6.2e-05,
+  "health": {
+    "compile_status": "PASS",
+    "pass_rate": 1.0
+  },
+  "coverage": {
+    "jacoco_delta": 0.0
+  },
+  "mutation": {
+    "pit_delta": 0.0
+  },
+  "quarantined_tests": [],
+  "gate_context": {
+    "gate_a": {
+      "passed": true,
+      "details": {
+        "compile_ok": true,
+        "impacted_failure_count": 1,
+        "impacted_failures": [
+          "ConfigurationHelperTest.testGetPropertyReturnDefaultWhenValueConversionFails():expected_failure_after_evolution"
+        ]
+      }
+    },
+    "gate_b": {
+      "passed": true,
+      "details": {
+        "unimpacted_failure_count": 0,
+        "unimpacted_failures": []
+      }
+    },
+    "gate_c": {
+      "passed": true,
+      "details": {
+        "contract_probes": {
+          "COLLAB_MANDATORY_CALL.mandatory_call_occurs": true,
+          "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error": true
+        },
+        "failed_contracts": []
+      }
+    },
+    "overall_valid": true,
+    "raw": {
+      "compile_exit_code": 0,
+      "impacted_failures": [
+        "ConfigurationHelperTest.testGetPropertyReturnDefaultWhenValueConversionFails():expected_failure_after_evolution"
+      ],
+      "unimpacted_failures": [],
+      "contract_probes": {
+        "COLLAB_MANDATORY_CALL.mandatory_call_occurs": true,
+        "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error": true
+      }
+    }
+  },
+  "validity_status": "VALID",
+  "invalid_reason": "",
+  "validity_eligible_for_scoring": true,
+  "agent_context": {}
+}

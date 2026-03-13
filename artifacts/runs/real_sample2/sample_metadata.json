@@ -1,0 +1,10 @@
+{
+  "selected_scenario_id": "SCN-42949039_429",
+  "selected_evolution_family": "API_TYPE",
+  "selection_counts": {
+    "API_TYPE": 1,
+    "COLLAB_PROTOCOL": 0,
+    "EXCEPTION_CONTRACT": 0
+  },
+  "selection_state_path": "C:\\Users\\osart\\ATR_Project\\artifacts\\real_selection_state_v2.json"
+}

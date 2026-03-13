@@ -1,0 +1,4650 @@
+{
+  "metadata": {
+    "seed": 20260313,
+    "scenario_unit": "pair",
+    "distribution": "balanced_stratified_deterministic",
+    "scenario_count": 100
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SCN-42949039_429",
+      "pair_id": "42949039_429",
+      "focal_signature": "SearchIndexUpdateHelper.modifyTagInSearchIndex(TagEntity tagEntity, String modificationType)",
+      "test_signature": "SearchIndexUpdateHelperTest.testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexUpdateHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/SearchIndexUpdateHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexUpdateHelper.java"
+      ],
+      "impacted_tests": [
+        "SearchIndexUpdateHelperTest.testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_429",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_43",
+      "pair_id": "42949039_43",
+      "focal_signature": "ConfigurationHelper.getProperty(ConfigurationValue configurationValue, Environment environment)",
+      "test_signature": "ConfigurationHelperTest.testGetPropertyReturnDefaultWhenValueConversionFails()",
+      "focal_file": "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java",
+      "test_file": "herd-code/herd-core/src/test/java/org/finra/herd/core/helper/ConfigurationHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java"
+      ],
+      "impacted_tests": [
+        "ConfigurationHelperTest.testGetPropertyReturnDefaultWhenValueConversionFails()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_43",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_430",
+      "pair_id": "42949039_430",
+      "focal_signature": "SearchIndexUpdateHelper.modifyTagsInSearchIndex(List<TagEntity> tagEntityList, String modificationType)",
+      "test_signature": "SearchIndexUpdateHelperTest.testModifyTagsInSearchIndex()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexUpdateHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/SearchIndexUpdateHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexUpdateHelper.java"
+      ],
+      "impacted_tests": [
+        "SearchIndexUpdateHelperTest.testModifyTagsInSearchIndex()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION",
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_430",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_431",
+      "pair_id": "42949039_431",
+      "focal_signature": "SearchIndexUpdateHelper.modifyTagsInSearchIndex(List<TagEntity> tagEntityList, String modificationType)",
+      "test_signature": "SearchIndexUpdateHelperTest.testModifyTagsInSearchIndexBlankMessage()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexUpdateHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/SearchIndexUpdateHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexUpdateHelper.java"
+      ],
+      "impacted_tests": [
+        "SearchIndexUpdateHelperTest.testModifyTagsInSearchIndexBlankMessage()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_431",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_432",
+      "pair_id": "42949039_432",
+      "focal_signature": "SearchIndexUpdateHelper.modifyTagsInSearchIndex(List<TagEntity> tagEntityList, String modificationType)",
+      "test_signature": "SearchIndexUpdateHelperTest.testModifyTagsInSearchIndexNoSqsQueueName()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexUpdateHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/SearchIndexUpdateHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexUpdateHelper.java"
+      ],
+      "impacted_tests": [
+        "SearchIndexUpdateHelperTest.testModifyTagsInSearchIndexNoSqsQueueName()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_432",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_433",
+      "pair_id": "42949039_433",
+      "focal_signature": "StorageFileDaoHelper.createStorageFileEntitiesFromStorageFiles(StorageUnitEntity storageUnitEntity, List<StorageFile> storageFiles)",
+      "test_signature": "StorageFileDaoHelperTest.testCreateStorageFileEntitiesFromStorageFiles()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageFileDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageFileDaoHelperTest.testCreateStorageFileEntitiesFromStorageFiles()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION",
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_433",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_434",
+      "pair_id": "42949039_434",
+      "focal_signature": "StorageFileDaoHelper.getStorageFileEntity(String storageName, String filePath)",
+      "test_signature": "StorageFileDaoHelperTest.testGetStorageFileEntity()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageFileDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageFileDaoHelperTest.testGetStorageFileEntity()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_434",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_435",
+      "pair_id": "42949039_435",
+      "focal_signature": "StorageFileDaoHelper.getStorageFileEntity(String storageName, String filePath)",
+      "test_signature": "StorageFileDaoHelperTest.testGetStorageFileEntityWithNullStorageFileEntity()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageFileDaoHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageFileDaoHelperTest.testGetStorageFileEntityWithNullStorageFileEntity()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_435",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_436",
+      "pair_id": "42949039_436",
+      "focal_signature": "StorageFileDaoHelper.getStorageFileEntity(String storageName, String filePath)",
+      "test_signature": "StorageFileDaoHelperTest.testGetStorageFileEntityByStorageUnitEntityAndFilePath()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageFileDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageFileDaoHelperTest.testGetStorageFileEntityByStorageUnitEntityAndFilePath()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_436",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_437",
+      "pair_id": "42949039_437",
+      "focal_signature": "StorageFileDaoHelper.getStorageFileEntity(String storageName, String filePath)",
+      "test_signature": "StorageFileDaoHelperTest.testGetStorageFileEntityByStorageUnitEntityAndFilePathWithFileOnlyPrefix()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageFileDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageFileDaoHelperTest.testGetStorageFileEntityByStorageUnitEntityAndFilePathWithFileOnlyPrefix()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_437",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_438",
+      "pair_id": "42949039_438",
+      "focal_signature": "StorageFileDaoHelper.getStorageFileEntity(String storageName, String filePath)",
+      "test_signature": "StorageFileDaoHelperTest.testGetStorageFileEntityByStorageUnitEntityAndFilePathWithNullStorageFileEntity()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageFileDaoHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageFileDaoHelperTest.testGetStorageFileEntityByStorageUnitEntityAndFilePathWithNullStorageFileEntity()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_438",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_439",
+      "pair_id": "42949039_439",
+      "focal_signature": "StorageFileDaoHelper.getStorageFileEntity(String storageName, String filePath)",
+      "test_signature": "StorageFileDaoHelperTest.testGetStorageFileEntityByStorageUnitEntityAndFilePathWithNullStorageFileEntityWithBlankDirectoryPath()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageFileDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+      "operator_contract_id": "contract.exception_type_standardization.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageFileDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageFileDaoHelperTest.testGetStorageFileEntityByStorageUnitEntityAndFilePathWithNullStorageFileEntityWithBlankDirectoryPath()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+          "scenario_id": "SCN-42949039_439",
+          "probes": [
+            "EXCEPTION_TYPE_STANDARDIZATION.exception_type_matches_standard",
+            "EXCEPTION_TYPE_STANDARDIZATION.error_contract_mapping_preserved"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_44",
+      "pair_id": "42949039_44",
+      "focal_signature": "ConfigurationHelper.getProperty(ConfigurationValue configurationValue, Environment environment)",
+      "test_signature": "ConfigurationHelperTest.testGetPropertyThrowsWhenDefaultTypeDoesNotMatch()",
+      "focal_file": "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java",
+      "test_file": "herd-code/herd-core/src/test/java/org/finra/herd/core/helper/ConfigurationHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java"
+      ],
+      "impacted_tests": [
+        "ConfigurationHelperTest.testGetPropertyThrowsWhenDefaultTypeDoesNotMatch()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_44",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_440",
+      "pair_id": "42949039_440",
+      "focal_signature": "StorageHelper.getStorageAttributeValueByName(String attributeName, Storage storage, Boolean required)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeValueByNameFromStorage()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeValueByNameFromStorage()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_440",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_441",
+      "pair_id": "42949039_441",
+      "focal_signature": "StorageHelper.getStorageAttributeValueByName(String attributeName, Storage storage, Boolean required)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeValueByNameFromStorageEntity()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeValueByNameFromStorageEntity()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_441",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_442",
+      "pair_id": "42949039_442",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_1()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_1()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_442",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_443",
+      "pair_id": "42949039_443",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_2()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_2()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_443",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_444",
+      "pair_id": "42949039_444",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_3()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_3()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_444",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_445",
+      "pair_id": "42949039_445",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_4()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_4()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_445",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_446",
+      "pair_id": "42949039_446",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_5()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_5()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_446",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_447",
+      "pair_id": "42949039_447",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_6()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_6()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_447",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_448",
+      "pair_id": "42949039_448",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_7()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_7()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_448",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_449",
+      "pair_id": "42949039_449",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_8()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_8()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_449",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_45",
+      "pair_id": "42949039_45",
+      "focal_signature": "ConfigurationHelper.getProperty(ConfigurationValue configurationValue, Environment environment)",
+      "test_signature": "ConfigurationHelperTest.testGetPropertyReturnNullWhenPropertyDoesNotExistsAndNoDefaultsConfigured()",
+      "focal_file": "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java",
+      "test_file": "herd-code/herd-core/src/test/java/org/finra/herd/core/helper/ConfigurationHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java"
+      ],
+      "impacted_tests": [
+        "ConfigurationHelperTest.testGetPropertyReturnNullWhenPropertyDoesNotExistsAndNoDefaultsConfigured()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_45",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_450",
+      "pair_id": "42949039_450",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_9()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_9()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_450",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_451",
+      "pair_id": "42949039_451",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_10()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_10()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_451",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_452",
+      "pair_id": "42949039_452",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_11()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_11()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_452",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_453",
+      "pair_id": "42949039_453",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_12()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_12()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_453",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_454",
+      "pair_id": "42949039_454",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByName_13()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByName_13()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_454",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_455",
+      "pair_id": "42949039_455",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_1()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_1()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_455",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_456",
+      "pair_id": "42949039_456",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_2()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_2()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_456",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_457",
+      "pair_id": "42949039_457",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_3()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_3()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_457",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_458",
+      "pair_id": "42949039_458",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_4()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_4()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_458",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_459",
+      "pair_id": "42949039_459",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_5()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_5()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_459",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_46",
+      "pair_id": "42949039_46",
+      "focal_signature": "ConfigurationHelper.getProperty(ConfigurationValue configurationValue, Environment environment)",
+      "test_signature": "ConfigurationHelperTest.testGetPropertyValidationThrowsWhenConfigurationValueIsNull()",
+      "focal_file": "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java",
+      "test_file": "herd-code/herd-core/src/test/java/org/finra/herd/core/helper/ConfigurationHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java"
+      ],
+      "impacted_tests": [
+        "ConfigurationHelperTest.testGetPropertyValidationThrowsWhenConfigurationValueIsNull()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_46",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_460",
+      "pair_id": "42949039_460",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_6()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_6()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_460",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_461",
+      "pair_id": "42949039_461",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_7()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_7()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_461",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_462",
+      "pair_id": "42949039_462",
+      "focal_signature": "StorageHelper.getStorageAttributeIntegerValueByName(String attributeName, StorageEntity storageEntity, Integer defaultValue)",
+      "test_signature": "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_8()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageHelperTest.testGetStorageAttributeIntegerValueByNameWithDefault_8()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_462",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_463",
+      "pair_id": "42949039_463",
+      "focal_signature": "SecurityFunctionDaoHelper.getSecurityFunctionEntity(String securityFunctionName)",
+      "test_signature": "SecurityFunctionDaoHelperTest.testGetSecurityFunctionEntity()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SecurityFunctionDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/SecurityFunctionDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+      "operator_contract_id": "contract.exception_type_standardization.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SecurityFunctionDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "SecurityFunctionDaoHelperTest.testGetSecurityFunctionEntity()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+          "scenario_id": "SCN-42949039_463",
+          "probes": [
+            "EXCEPTION_TYPE_STANDARDIZATION.exception_type_matches_standard",
+            "EXCEPTION_TYPE_STANDARDIZATION.error_contract_mapping_preserved"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_464",
+      "pair_id": "42949039_464",
+      "focal_signature": "SecurityFunctionDaoHelper.getSecurityFunctionEntity(String securityFunctionName)",
+      "test_signature": "SecurityFunctionDaoHelperTest.testGetSecurityFunctionEntitySecurityFunctionNoExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SecurityFunctionDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/SecurityFunctionDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SecurityFunctionDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "SecurityFunctionDaoHelperTest.testGetSecurityFunctionEntitySecurityFunctionNoExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_464",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_465",
+      "pair_id": "42949039_465",
+      "focal_signature": "HerdJmsDestinationResolver.resolveDestinationName(Session session, String destinationName, boolean pubSubDomain)",
+      "test_signature": "HerdJmsDestinationResolverTest.testResolveDestinationNameNoExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/HerdJmsDestinationResolverTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java"
+      ],
+      "impacted_tests": [
+        "HerdJmsDestinationResolverTest.testResolveDestinationNameNoExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_465",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_466",
+      "pair_id": "42949039_466",
+      "focal_signature": "HerdJmsDestinationResolver.resolveDestinationName(Session session, String destinationName, boolean pubSubDomain)",
+      "test_signature": "HerdJmsDestinationResolverTest.testResolveDestinationNameNoQueueExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/HerdJmsDestinationResolverTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+      "operator_contract_id": "contract.exception_type_standardization.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java"
+      ],
+      "impacted_tests": [
+        "HerdJmsDestinationResolverTest.testResolveDestinationNameNoQueueExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+          "scenario_id": "SCN-42949039_466",
+          "probes": [
+            "EXCEPTION_TYPE_STANDARDIZATION.exception_type_matches_standard",
+            "EXCEPTION_TYPE_STANDARDIZATION.error_contract_mapping_preserved"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_467",
+      "pair_id": "42949039_467",
+      "focal_signature": "HerdJmsDestinationResolver.resolveDestinationName(Session session, String destinationName, boolean pubSubDomain)",
+      "test_signature": "HerdJmsDestinationResolverTest.testResolveDestinationNameNoConfig()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/HerdJmsDestinationResolverTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java"
+      ],
+      "impacted_tests": [
+        "HerdJmsDestinationResolverTest.testResolveDestinationNameNoConfig()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_467",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_468",
+      "pair_id": "42949039_468",
+      "focal_signature": "HerdJmsDestinationResolver.resolveDestinationName(Session session, String destinationName, boolean pubSubDomain)",
+      "test_signature": "HerdJmsDestinationResolverTest.testResolveDestinationHerdIncoming()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/HerdJmsDestinationResolverTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java"
+      ],
+      "impacted_tests": [
+        "HerdJmsDestinationResolverTest.testResolveDestinationHerdIncoming()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_468",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_469",
+      "pair_id": "42949039_469",
+      "focal_signature": "HerdJmsDestinationResolver.resolveDestinationName(Session session, String destinationName, boolean pubSubDomain)",
+      "test_signature": "HerdJmsDestinationResolverTest.testResolveDestinationStoragePolicy()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/HerdJmsDestinationResolverTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+      "operator_contract_id": "contract.exception_type_standardization.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java"
+      ],
+      "impacted_tests": [
+        "HerdJmsDestinationResolverTest.testResolveDestinationStoragePolicy()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+          "scenario_id": "SCN-42949039_469",
+          "probes": [
+            "EXCEPTION_TYPE_STANDARDIZATION.exception_type_matches_standard",
+            "EXCEPTION_TYPE_STANDARDIZATION.error_contract_mapping_preserved"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_47",
+      "pair_id": "42949039_47",
+      "focal_signature": "ConfigurationHelper.getProperty(ConfigurationValue configurationValue, Environment environment)",
+      "test_signature": "ConfigurationHelperTest.testGetPropertyValidationThrowsWhenTargetTypeIsNull()",
+      "focal_file": "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java",
+      "test_file": "herd-code/herd-core/src/test/java/org/finra/herd/core/helper/ConfigurationHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java"
+      ],
+      "impacted_tests": [
+        "ConfigurationHelperTest.testGetPropertyValidationThrowsWhenTargetTypeIsNull()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT",
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_47",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_470",
+      "pair_id": "42949039_470",
+      "focal_signature": "HerdJmsDestinationResolver.resolveDestinationName(Session session, String destinationName, boolean pubSubDomain)",
+      "test_signature": "HerdJmsDestinationResolverTest.testResolveDestinationSampleData()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/HerdJmsDestinationResolverTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java"
+      ],
+      "impacted_tests": [
+        "HerdJmsDestinationResolverTest.testResolveDestinationSampleData()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_470",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_471",
+      "pair_id": "42949039_471",
+      "focal_signature": "HerdJmsDestinationResolver.resolveDestinationName(Session session, String destinationName, boolean pubSubDomain)",
+      "test_signature": "HerdJmsDestinationResolverTest.testResolveDestinationSearchIndexUpdate()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/HerdJmsDestinationResolverTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/HerdJmsDestinationResolver.java"
+      ],
+      "impacted_tests": [
+        "HerdJmsDestinationResolverTest.testResolveDestinationSearchIndexUpdate()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_471",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_472",
+      "pair_id": "42949039_472",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransition()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransition()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_472",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_473",
+      "pair_id": "42949039_473",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionBusinessObjectDataNoExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionBusinessObjectDataNoExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_473",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_474",
+      "pair_id": "42949039_474",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionInvalidParameters()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+      "operator_contract_id": "contract.exception_type_standardization.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionInvalidParameters()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+          "scenario_id": "SCN-42949039_474",
+          "probes": [
+            "EXCEPTION_TYPE_STANDARDIZATION.exception_type_matches_standard",
+            "EXCEPTION_TYPE_STANDARDIZATION.error_contract_mapping_preserved"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_475",
+      "pair_id": "42949039_475",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionLowerCaseParameters()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionLowerCaseParameters()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_475",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_476",
+      "pair_id": "42949039_476",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionMissingOptionalParameters()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionMissingOptionalParameters()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_476",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_477",
+      "pair_id": "42949039_477",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionMissingRequiredParameters()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionMissingRequiredParameters()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_477",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_478",
+      "pair_id": "42949039_478",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionNoSqsQueueName()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionNoSqsQueueName()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_478",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_479",
+      "pair_id": "42949039_479",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStorageHasNoBucketName()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStorageHasNoBucketName()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_479",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_48",
+      "pair_id": "42949039_48",
+      "focal_signature": "ConfigurationHelper.getProperty(ConfigurationValue configurationValue, Environment environment)",
+      "test_signature": "ConfigurationHelperTest.testGetPropertyNoTargetType()",
+      "focal_file": "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java",
+      "test_file": "herd-code/herd-core/src/test/java/org/finra/herd/core/helper/ConfigurationHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java"
+      ],
+      "impacted_tests": [
+        "ConfigurationHelperTest.testGetPropertyNoTargetType()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION",
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_48",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_480",
+      "pair_id": "42949039_480",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStoragePolicyFilterDoesNotMatchBusinessObjectData()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStoragePolicyFilterDoesNotMatchBusinessObjectData()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_480",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_481",
+      "pair_id": "42949039_481",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStoragePolicyFilterNoOptionalFields()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStoragePolicyFilterNoOptionalFields()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_481",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_482",
+      "pair_id": "42949039_482",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStoragePolicyNoExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStoragePolicyNoExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_482",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_483",
+      "pair_id": "42949039_483",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStorageUnitHasNoStorageFiles()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStorageUnitHasNoStorageFiles()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_483",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_484",
+      "pair_id": "42949039_484",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStorageUnitNoExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStorageUnitNoExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_484",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_485",
+      "pair_id": "42949039_485",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStorageUnitNotInArchivingState()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionStorageUnitNotInArchivingState()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_485",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_486",
+      "pair_id": "42949039_486",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionTrimParameters()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionTrimParameters()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_486",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_487",
+      "pair_id": "42949039_487",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.retryStoragePolicyTransition(BusinessObjectDataKey businessObjectDataKey,\n        BusinessObjectDataRetryStoragePolicyTransitionRequest request)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionUpperCaseParameters()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testRetryStoragePolicyTransitionUpperCaseParameters()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_487",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_488",
+      "pair_id": "42949039_488",
+      "focal_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelper.sendStoragePolicySelectionSqsMessage(String sqsQueueName, StoragePolicySelection storagePolicySelection)",
+      "test_signature": "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testSendStoragePolicySelectionSqsMessageSqsOperationFails()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectDataRetryStoragePolicyTransitionHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectDataRetryStoragePolicyTransitionHelperTest.testSendStoragePolicySelectionSqsMessageSqsOperationFails()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_488",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_489",
+      "pair_id": "42949039_489",
+      "focal_signature": "AttributeValueListHelper.validateAttributeValueListCreateRequest(AttributeValueListCreateRequest attributeValueListCreateRequest)",
+      "test_signature": "AttributeValueListHelperTest.createValidateAttributeValueListCreateRequest()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeValueListHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeValueListHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeValueListHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeValueListHelperTest.createValidateAttributeValueListCreateRequest()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_489",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_49",
+      "pair_id": "42949039_49",
+      "focal_signature": "ConfigurationHelper.getProperty(ConfigurationValue configurationValue, Environment environment)",
+      "test_signature": "ConfigurationHelperTest.testGetPropertyInstance()",
+      "focal_file": "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java",
+      "test_file": "herd-code/herd-core/src/test/java/org/finra/herd/core/helper/ConfigurationHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java"
+      ],
+      "impacted_tests": [
+        "ConfigurationHelperTest.testGetPropertyInstance()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_49",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_490",
+      "pair_id": "42949039_490",
+      "focal_signature": "AttributeValueListHelper.validateAttributeValueListCreateRequest(AttributeValueListCreateRequest attributeValueListCreateRequest)",
+      "test_signature": "AttributeValueListHelperTest.createValidateAttributeValueListCreateRequestMissingRequiredParameters()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeValueListHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeValueListHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeValueListHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeValueListHelperTest.createValidateAttributeValueListCreateRequestMissingRequiredParameters()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_490",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_491",
+      "pair_id": "42949039_491",
+      "focal_signature": "AttributeValueListHelper.validateAttributeValueListKey(AttributeValueListKey attributeValueListKey)",
+      "test_signature": "AttributeValueListHelperTest.createValidateAttributeValueListKey()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeValueListHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeValueListHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeValueListHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeValueListHelperTest.createValidateAttributeValueListKey()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_491",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_492",
+      "pair_id": "42949039_492",
+      "focal_signature": "AttributeValueListHelper.validateAttributeValueListKey(AttributeValueListKey attributeValueListKey)",
+      "test_signature": "AttributeValueListHelperTest.createValidateAttributeValueListKeyMissingRequiredParameters()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeValueListHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeValueListHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeValueListHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeValueListHelperTest.createValidateAttributeValueListKeyMissingRequiredParameters()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_492",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_493",
+      "pair_id": "42949039_493",
+      "focal_signature": "StorageUnitDaoHelper.getStorageUnitEntityByBusinessObjectDataAndStorage(BusinessObjectDataEntity businessObjectDataEntity, StorageEntity storageEntity)",
+      "test_signature": "StorageUnitDaoHelperTest.testGetStorageUnitEntityByBusinessObjectDataAndStorage()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageUnitDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageUnitDaoHelperTest.testGetStorageUnitEntityByBusinessObjectDataAndStorage()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_493",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_494",
+      "pair_id": "42949039_494",
+      "focal_signature": "StorageUnitDaoHelper.getStorageUnitEntity(String storageName, BusinessObjectDataEntity businessObjectDataEntity)",
+      "test_signature": "StorageUnitDaoHelperTest.testGetStorageUnitEntityByBusinessObjectDataAndStorageName()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageUnitDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageUnitDaoHelperTest.testGetStorageUnitEntityByBusinessObjectDataAndStorageName()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_494",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_495",
+      "pair_id": "42949039_495",
+      "focal_signature": "StorageUnitDaoHelper.getStorageUnitEntity(String storageName, BusinessObjectDataEntity businessObjectDataEntity)",
+      "test_signature": "StorageUnitDaoHelperTest.testGetStorageUnitEntityByBusinessObjectDataAndStorageNameStorageUnitNoExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageUnitDaoHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageUnitDaoHelperTest.testGetStorageUnitEntityByBusinessObjectDataAndStorageNameStorageUnitNoExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_495",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_496",
+      "pair_id": "42949039_496",
+      "focal_signature": "StorageUnitDaoHelper.getStorageUnitEntityByBusinessObjectDataAndStorage(BusinessObjectDataEntity businessObjectDataEntity, StorageEntity storageEntity)",
+      "test_signature": "StorageUnitDaoHelperTest.testGetStorageUnitEntityByBusinessObjectDataAndStorageStorageUnitNoExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageUnitDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageUnitDaoHelperTest.testGetStorageUnitEntityByBusinessObjectDataAndStorageStorageUnitNoExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_496",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_497",
+      "pair_id": "42949039_497",
+      "focal_signature": "StorageUnitDaoHelper.getStorageUnitEntityByKey(BusinessObjectDataStorageUnitKey businessObjectDataStorageUnitKey)",
+      "test_signature": "StorageUnitDaoHelperTest.testGetStorageUnitEntityByKey()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageUnitDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageUnitDaoHelperTest.testGetStorageUnitEntityByKey()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_497",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_498",
+      "pair_id": "42949039_498",
+      "focal_signature": "StorageUnitDaoHelper.getStorageUnitEntityByKey(BusinessObjectDataStorageUnitKey businessObjectDataStorageUnitKey)",
+      "test_signature": "StorageUnitDaoHelperTest.testGetStorageUnitEntityByKeyStorageUnitNoExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageUnitDaoHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageUnitDaoHelperTest.testGetStorageUnitEntityByKeyStorageUnitNoExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_498",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_499",
+      "pair_id": "42949039_499",
+      "focal_signature": "StorageUnitDaoHelper.setStorageUnitStatus(StorageUnitEntity storageUnitEntity, StorageUnitStatusEntity storageUnitStatusEntity)",
+      "test_signature": "StorageUnitDaoHelperTest.testSetStorageUnitStatus()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageUnitDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageUnitDaoHelperTest.testSetStorageUnitStatus()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION",
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_499",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_5",
+      "pair_id": "42949039_5",
+      "focal_signature": "SwaggerGenMojo.execute()",
+      "test_signature": "SwaggerGenMojoTest.test_2()",
+      "focal_file": "herd-build/herd-swaggergen-maven-plugin/src/main/java/org/finra/herd/swaggergen/SwaggerGenMojo.java",
+      "test_file": "herd-build/herd-swaggergen-maven-plugin/src/test/java/org/finra/herd/swaggergen/SwaggerGenMojoTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-build/herd-swaggergen-maven-plugin/src/main/java/org/finra/herd/swaggergen/SwaggerGenMojo.java"
+      ],
+      "impacted_tests": [
+        "SwaggerGenMojoTest.test_2()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_5",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_50",
+      "pair_id": "42949039_50",
+      "focal_signature": "ConfigurationHelper.getProperty(ConfigurationValue configurationValue, Environment environment)",
+      "test_signature": "ConfigurationHelperTest.testGetPropertyInstanceNoTargetType()",
+      "focal_file": "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java",
+      "test_file": "herd-code/herd-core/src/test/java/org/finra/herd/core/helper/ConfigurationHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java"
+      ],
+      "impacted_tests": [
+        "ConfigurationHelperTest.testGetPropertyInstanceNoTargetType()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_50",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_500",
+      "pair_id": "42949039_500",
+      "focal_signature": "StorageUnitDaoHelper.updateStorageUnitStatus(StorageUnitEntity storageUnitEntity, String storageUnitStatus, String reason)",
+      "test_signature": "StorageUnitDaoHelperTest.testUpdateStorageUnitStatusNewStatusPassedAsEntity()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageUnitDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "ERROR_METADATA_ENRICHMENT",
+      "operator_contract_id": "contract.error_metadata_enrichment.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageUnitDaoHelperTest.testUpdateStorageUnitStatusNewStatusPassedAsEntity()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION",
+          "ERROR_METADATA_ENRICHMENT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "ERROR_METADATA_ENRICHMENT",
+          "scenario_id": "SCN-42949039_500",
+          "probes": [
+            "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present",
+            "ERROR_METADATA_ENRICHMENT.metadata_values_stable"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_501",
+      "pair_id": "42949039_501",
+      "focal_signature": "StorageUnitDaoHelper.updateStorageUnitStatus(StorageUnitEntity storageUnitEntity, String storageUnitStatus, String reason)",
+      "test_signature": "StorageUnitDaoHelperTest.testUpdateStorageUnitStatusNewStatusPassedAsString()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/StorageUnitDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/StorageUnitDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "StorageUnitDaoHelperTest.testUpdateStorageUnitStatusNewStatusPassedAsString()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_501",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_502",
+      "pair_id": "42949039_502",
+      "focal_signature": "AttributeDaoHelper.updateBusinessObjectDataAttributes(BusinessObjectDataEntity businessObjectDataEntity, final List<Attribute> attributes)",
+      "test_signature": "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeAdded()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeDaoHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeAdded()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_502",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_503",
+      "pair_id": "42949039_503",
+      "focal_signature": "AttributeDaoHelper.updateBusinessObjectDataAttributes(BusinessObjectDataEntity businessObjectDataEntity, final List<Attribute> attributes)",
+      "test_signature": "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeDeleted()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+      "operator_contract_id": "contract.exception_type_standardization.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeDeleted()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+          "scenario_id": "SCN-42949039_503",
+          "probes": [
+            "EXCEPTION_TYPE_STANDARDIZATION.exception_type_matches_standard",
+            "EXCEPTION_TYPE_STANDARDIZATION.error_contract_mapping_preserved"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_504",
+      "pair_id": "42949039_504",
+      "focal_signature": "AttributeDaoHelper.updateBusinessObjectDataAttributes(BusinessObjectDataEntity businessObjectDataEntity, final List<Attribute> attributes)",
+      "test_signature": "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeValueNotUpdated()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeValueNotUpdated()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_504",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_505",
+      "pair_id": "42949039_505",
+      "focal_signature": "AttributeDaoHelper.updateBusinessObjectDataAttributes(BusinessObjectDataEntity businessObjectDataEntity, final List<Attribute> attributes)",
+      "test_signature": "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeValueUpdated()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeDaoHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_MANDATORY_CALL",
+      "operator_contract_id": "contract.collab_mandatory_call.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeValueUpdated()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_MANDATORY_CALL"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_MANDATORY_CALL",
+          "scenario_id": "SCN-42949039_505",
+          "probes": [
+            "COLLAB_MANDATORY_CALL.mandatory_call_occurs",
+            "COLLAB_MANDATORY_CALL.missing_call_raises_contract_error"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_506",
+      "pair_id": "42949039_506",
+      "focal_signature": "AttributeDaoHelper.updateBusinessObjectDataAttributes(BusinessObjectDataEntity businessObjectDataEntity, final List<Attribute> attributes)",
+      "test_signature": "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeValueUpdatedAttributeNamesEqualIgnoreCase()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesAttributeValueUpdatedAttributeNamesEqualIgnoreCase()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_506",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_507",
+      "pair_id": "42949039_507",
+      "focal_signature": "AttributeDaoHelper.updateBusinessObjectDataAttributes(BusinessObjectDataEntity businessObjectDataEntity, final List<Attribute> attributes)",
+      "test_signature": "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesDuplicateAttributes()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeDaoHelperTest.testUpdateBusinessObjectDataAttributesDuplicateAttributes()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_507",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_508",
+      "pair_id": "42949039_508",
+      "focal_signature": "AttributeDaoHelper.validateAttributesAgainstBusinessObjectDataAttributeDefinitions(final List<Attribute> attributes,\n        final Collection<BusinessObjectDataAttributeDefinitionEntity> businessObjectDataAttributeDefinitionEntities)",
+      "test_signature": "AttributeDaoHelperTest.testValidateAttributesAgainstBusinessObjectDataAttributeDefinitionsAttributeNamesEqualIgnoreCase()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeDaoHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_SEQUENCE_REORDER",
+      "operator_contract_id": "contract.collab_sequence_reorder.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeDaoHelperTest.testValidateAttributesAgainstBusinessObjectDataAttributeDefinitionsAttributeNamesEqualIgnoreCase()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_SEQUENCE_REORDER"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_SEQUENCE_REORDER",
+          "scenario_id": "SCN-42949039_508",
+          "probes": [
+            "COLLAB_SEQUENCE_REORDER.new_collaboration_sequence_observed",
+            "COLLAB_SEQUENCE_REORDER.sequence_guard_assertions_updated"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_509",
+      "pair_id": "42949039_509",
+      "focal_signature": "AttributeDaoHelper.validateAttributesAgainstBusinessObjectDataAttributeDefinitions(final List<Attribute> attributes,\n        final Collection<BusinessObjectDataAttributeDefinitionEntity> businessObjectDataAttributeDefinitionEntities)",
+      "test_signature": "AttributeDaoHelperTest.testValidateAttributesAgainstBusinessObjectDataAttributeDefinitionsRequiredAttributeHasBlankValue()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeDaoHelperTest.testValidateAttributesAgainstBusinessObjectDataAttributeDefinitionsRequiredAttributeHasBlankValue()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_509",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_51",
+      "pair_id": "42949039_51",
+      "focal_signature": "ConfigurationHelper.getBigDecimalRequiredProperty(ConfigurationValue configurationValue)",
+      "test_signature": "ConfigurationHelperTest.testGetBigDecimalRequiredPropertyValue()",
+      "focal_file": "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java",
+      "test_file": "herd-code/herd-core/src/test/java/org/finra/herd/core/helper/ConfigurationHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "SIGNATURE_ARITY_SHIFT",
+      "operator_contract_id": "contract.signature_arity_shift.v1",
+      "changed_files": [
+        "herd-code/herd-core/src/main/java/org/finra/herd/core/helper/ConfigurationHelper.java"
+      ],
+      "impacted_tests": [
+        "ConfigurationHelperTest.testGetBigDecimalRequiredPropertyValue()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "SIGNATURE_ARITY_SHIFT"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "SIGNATURE_ARITY_SHIFT",
+          "scenario_id": "SCN-42949039_51",
+          "probes": [
+            "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated",
+            "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes",
+            "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_510",
+      "pair_id": "42949039_510",
+      "focal_signature": "AttributeDaoHelper.validateAttributesAgainstBusinessObjectDataAttributeDefinitions(final List<Attribute> attributes,\n        final Collection<BusinessObjectDataAttributeDefinitionEntity> businessObjectDataAttributeDefinitionEntities)",
+      "test_signature": "AttributeDaoHelperTest.testValidateAttributesAgainstBusinessObjectDataAttributeDefinitionsRequiredAttributeIsMissing()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/AttributeDaoHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/AttributeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "AttributeDaoHelperTest.testValidateAttributesAgainstBusinessObjectDataAttributeDefinitionsRequiredAttributeIsMissing()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_510",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_511",
+      "pair_id": "42949039_511",
+      "focal_signature": "DdlGeneratorFactory.getDdlGenerator(BusinessObjectDataDdlOutputFormatEnum outputFormat)",
+      "test_signature": "DdlGeneratorFactoryTest.testNoDdlGeneratorFound()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/DdlGeneratorFactory.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/DdlGeneratorFactoryTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_PATH_INJECTION",
+      "operator_contract_id": "contract.exception_path_injection.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/DdlGeneratorFactory.java"
+      ],
+      "impacted_tests": [
+        "DdlGeneratorFactoryTest.testNoDdlGeneratorFound()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_PATH_INJECTION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_PATH_INJECTION",
+          "scenario_id": "SCN-42949039_511",
+          "probes": [
+            "EXCEPTION_PATH_INJECTION.new_exception_path_triggered_on_invalid_input",
+            "EXCEPTION_PATH_INJECTION.valid_path_behavior_unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_512",
+      "pair_id": "42949039_512",
+      "focal_signature": "MessageTypeDaoHelper.getMessageTypeEntity(String code)",
+      "test_signature": "MessageTypeDaoHelperTest.testGetMessageTypeEntity()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/MessageTypeDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/MessageTypeDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/MessageTypeDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "MessageTypeDaoHelperTest.testGetMessageTypeEntity()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_512",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_513",
+      "pair_id": "42949039_513",
+      "focal_signature": "BusinessObjectFormatExternalInterfaceDescriptiveInformationHelper.createBusinessObjectFormatExternalInterfaceDescriptiveInformationFromEntities(\n        BusinessObjectFormatEntity businessObjectFormatEntity, ExternalInterfaceEntity externalInterfaceEntity)",
+      "test_signature": "BusinessObjectFormatExternalInterfaceDescriptiveInformationHelperTest.testCreateBusinessObjectFormatExternalInterfaceDescriptiveInformationFromEntities()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectFormatExternalInterfaceDescriptiveInformationHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectFormatExternalInterfaceDescriptiveInformationHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectFormatExternalInterfaceDescriptiveInformationHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectFormatExternalInterfaceDescriptiveInformationHelperTest.testCreateBusinessObjectFormatExternalInterfaceDescriptiveInformationFromEntities()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_513",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_514",
+      "pair_id": "42949039_514",
+      "focal_signature": "BusinessObjectFormatExternalInterfaceDescriptiveInformationHelper.createBusinessObjectFormatExternalInterfaceDescriptiveInformationFromEntities(\n        BusinessObjectFormatEntity businessObjectFormatEntity, ExternalInterfaceEntity externalInterfaceEntity)",
+      "test_signature": "BusinessObjectFormatExternalInterfaceDescriptiveInformationHelperTest.testCreateBusinessObjectFormatExternalInterfaceDescriptiveInformationFromEntitiesWithNullPartitionKeyGroup()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectFormatExternalInterfaceDescriptiveInformationHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectFormatExternalInterfaceDescriptiveInformationHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+      "operator_contract_id": "contract.exception_type_standardization.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectFormatExternalInterfaceDescriptiveInformationHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectFormatExternalInterfaceDescriptiveInformationHelperTest.testCreateBusinessObjectFormatExternalInterfaceDescriptiveInformationFromEntitiesWithNullPartitionKeyGroup()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+          "scenario_id": "SCN-42949039_514",
+          "probes": [
+            "EXCEPTION_TYPE_STANDARDIZATION.exception_type_matches_standard",
+            "EXCEPTION_TYPE_STANDARDIZATION.error_contract_mapping_preserved"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_515",
+      "pair_id": "42949039_515",
+      "focal_signature": "BusinessObjectFormatExternalInterfaceDescriptiveInformationHelper.createBusinessObjectFormatExternalInterfaceDescriptiveInformationFromEntities(\n        BusinessObjectFormatEntity businessObjectFormatEntity, ExternalInterfaceEntity externalInterfaceEntity)",
+      "test_signature": "BusinessObjectFormatExternalInterfaceDescriptiveInformationHelperTest.testCreateBusinessObjectFormatExternalInterfaceDescriptiveInformationFromEntitiesWithException()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectFormatExternalInterfaceDescriptiveInformationHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/BusinessObjectFormatExternalInterfaceDescriptiveInformationHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+      "operator_contract_id": "contract.api_compat_bridge_deprecation.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/BusinessObjectFormatExternalInterfaceDescriptiveInformationHelper.java"
+      ],
+      "impacted_tests": [
+        "BusinessObjectFormatExternalInterfaceDescriptiveInformationHelperTest.testCreateBusinessObjectFormatExternalInterfaceDescriptiveInformationFromEntitiesWithException()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "API_COMPAT_BRIDGE_DEPRECATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "API_COMPAT_BRIDGE_DEPRECATION",
+          "scenario_id": "SCN-42949039_515",
+          "probes": [
+            "API_COMPAT_BRIDGE_DEPRECATION.compat_bridge_present",
+            "API_COMPAT_BRIDGE_DEPRECATION.canonical_api_path_used",
+            "API_COMPAT_BRIDGE_DEPRECATION.deprecation_metadata_emitted"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_516",
+      "pair_id": "42949039_516",
+      "focal_signature": "SearchIndexStatusDaoHelper.getSearchIndexStatusEntity(String code)",
+      "test_signature": "SearchIndexStatusDaoHelperTest.testGetSearchIndexStatusEntity()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexStatusDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/SearchIndexStatusDaoHelperTest.java",
+      "evolution_family": "COLLAB_PROTOCOL",
+      "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+      "operator_contract_id": "contract.collab_payload_shape_update.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/SearchIndexStatusDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "SearchIndexStatusDaoHelperTest.testGetSearchIndexStatusEntity()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "COLLAB_PAYLOAD_SHAPE_UPDATE"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "COLLAB_PAYLOAD_SHAPE_UPDATE",
+          "scenario_id": "SCN-42949039_516",
+          "probes": [
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.payload_schema_updated",
+            "COLLAB_PAYLOAD_SHAPE_UPDATE.consumer_assertions_match_new_shape"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_517",
+      "pair_id": "42949039_517",
+      "focal_signature": "NotificationRegistrationDaoHelper.getNotificationRegistration(String namespace, String name)",
+      "test_signature": "NotificationRegistrationDaoHelperTest.testGetNotificationRegistrationAssertReturnEntityWhenEntityExists()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/NotificationRegistrationDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/NotificationRegistrationDaoHelperTest.java",
+      "evolution_family": "EXCEPTION_CONTRACT",
+      "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+      "operator_contract_id": "contract.exception_type_standardization.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/NotificationRegistrationDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "NotificationRegistrationDaoHelperTest.testGetNotificationRegistrationAssertReturnEntityWhenEntityExists()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "EXCEPTION_TYPE_STANDARDIZATION"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "EXCEPTION_TYPE_STANDARDIZATION",
+          "scenario_id": "SCN-42949039_517",
+          "probes": [
+            "EXCEPTION_TYPE_STANDARDIZATION.exception_type_matches_standard",
+            "EXCEPTION_TYPE_STANDARDIZATION.error_contract_mapping_preserved"
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "SCN-42949039_518",
+      "pair_id": "42949039_518",
+      "focal_signature": "NotificationRegistrationDaoHelper.getNotificationRegistration(String namespace, String name)",
+      "test_signature": "NotificationRegistrationDaoHelperTest.testGetNotificationRegistrationAssertThrowWhenEntityNotExist()",
+      "focal_file": "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/NotificationRegistrationDaoHelper.java",
+      "test_file": "herd-code/herd-service/src/test/java/org/finra/herd/service/helper/NotificationRegistrationDaoHelperTest.java",
+      "evolution_family": "API_TYPE",
+      "operator_id": "TYPE_WIDEN_WRAP",
+      "operator_contract_id": "contract.type_widen_wrap.v1",
+      "changed_files": [
+        "herd-code/herd-service/src/main/java/org/finra/herd/service/helper/NotificationRegistrationDaoHelper.java"
+      ],
+      "impacted_tests": [
+        "NotificationRegistrationDaoHelperTest.testGetNotificationRegistrationAssertThrowWhenEntityNotExist()"
+      ],
+      "validity_status": "PENDING",
+      "invalid_reason": "",
+      "gate_results": {
+        "gate_a": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_b": {
+          "passed": false,
+          "details": {}
+        },
+        "gate_c": {
+          "passed": false,
+          "details": {}
+        },
+        "overall_valid": false,
+        "operator_applicability_reason": "applicability-driven selection",
+        "fallback_chain": [
+          "TYPE_WIDEN_WRAP"
+        ],
+        "contract_probe_spec": {
+          "operator_id": "TYPE_WIDEN_WRAP",
+          "scenario_id": "SCN-42949039_518",
+          "probes": [
+            "TYPE_WIDEN_WRAP.new_type_contract_roundtrip",
+            "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior",
+            "TYPE_WIDEN_WRAP.serialization_shape_compatible"
+          ]
+        }
+      }
+    }
+  ]
+}

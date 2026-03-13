@@ -1,0 +1,73 @@
+{
+  "run_id": "RUN-SCN-42949039_429-healing",
+  "scenario_id": "SCN-42949039_429",
+  "pair_id": "42949039_429",
+  "approach": "healing",
+  "evolution_family": "API_TYPE",
+  "attempts_used": 2,
+  "wall_clock_seconds": 0.338246,
+  "health": {
+    "compile_status": "PASS",
+    "pass_rate": 1.0
+  },
+  "coverage": {
+    "jacoco_delta": 0.0
+  },
+  "mutation": {
+    "pit_delta": 0.0
+  },
+  "quarantined_tests": [],
+  "gate_context": {
+    "gate_a": {
+      "passed": true,
+      "details": {
+        "compile_ok": true,
+        "impacted_failure_count": 1,
+        "impacted_failures": [
+          "SearchIndexUpdateHelperTest.testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled():expected_failure_after_evolution"
+        ]
+      }
+    },
+    "gate_b": {
+      "passed": true,
+      "details": {
+        "unimpacted_failure_count": 0,
+        "unimpacted_failures": []
+      }
+    },
+    "gate_c": {
+      "passed": true,
+      "details": {
+        "contract_probes": {
+          "TYPE_WIDEN_WRAP.new_type_contract_roundtrip": true,
+          "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior": true,
+          "TYPE_WIDEN_WRAP.serialization_shape_compatible": true
+        },
+        "failed_contracts": []
+      }
+    },
+    "overall_valid": true,
+    "raw": {
+      "compile_exit_code": 0,
+      "impacted_failures": [
+        "SearchIndexUpdateHelperTest.testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled():expected_failure_after_evolution"
+      ],
+      "unimpacted_failures": [],
+      "contract_probes": {
+        "TYPE_WIDEN_WRAP.new_type_contract_roundtrip": true,
+        "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior": true,
+        "TYPE_WIDEN_WRAP.serialization_shape_compatible": true
+      }
+    }
+  },
+  "validity_status": "VALID",
+  "invalid_reason": "",
+  "validity_eligible_for_scoring": true,
+  "agent_context": {
+    "status": "error",
+    "model": "gpt-5-mini",
+    "prompt": "You are a Iterative healing specialist.\nObjective: Propose minimal patches to failing impacted tests using failure context while preserving non-impacted behavior.\nScenario ID: SCN-42949039_429\nEvolution family: API_TYPE\nOperator: TYPE_WIDEN_WRAP\nFocal signature: SearchIndexUpdateHelper.modifyTagInSearchIndex(TagEntity tagEntity, String modificationType)\nImpacted tests: SearchIndexUpdateHelperTest.testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled()\nReturn concise actionable patch guidance.",
+    "response_text": "",
+    "error": "OpenAI HTTP 401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: sk-sk-pr***********************************************************************************************************************************************************vQwA. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}"
+  }
+}

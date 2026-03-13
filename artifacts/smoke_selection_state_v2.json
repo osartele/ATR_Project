@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "API_TYPE": 1,
+    "COLLAB_PROTOCOL": 1,
+    "EXCEPTION_CONTRACT": 1
+  },
+  "used_scenarios": [
+    "SCN-42949039_429",
+    "SCN-42949039_43",
+    "SCN-42949039_430"
+  ],
+  "samples": [
+    {
+      "timestamp_utc": "2026-03-13T05:53:11.502422+00:00",
+      "scenario_id": "SCN-42949039_429",
+      "evolution_family": "API_TYPE"
+    },
+    {
+      "timestamp_utc": "2026-03-13T05:53:18.721314+00:00",
+      "scenario_id": "SCN-42949039_43",
+      "evolution_family": "COLLAB_PROTOCOL"
+    },
+    {
+      "timestamp_utc": "2026-03-13T05:53:26.153298+00:00",
+      "scenario_id": "SCN-42949039_430",
+      "evolution_family": "EXCEPTION_CONTRACT"
+    }
+  ]
+}

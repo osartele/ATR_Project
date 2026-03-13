@@ -1,0 +1,114 @@
+{
+  "run_id": "RUN-SCN-42949039_429-regenerative",
+  "scenario_id": "SCN-42949039_429",
+  "pair_id": "42949039_429",
+  "approach": "regenerative",
+  "evolution_family": "API_TYPE",
+  "attempts_used": 2,
+  "wall_clock_seconds": 720.088965,
+  "health": {
+    "compile_status": "FAIL",
+    "pass_rate": 0.0
+  },
+  "coverage": {
+    "jacoco_delta": 0.0
+  },
+  "mutation": {
+    "pit_delta": 0.0
+  },
+  "quarantined_tests": [
+    "SearchIndexUpdateHelperTest.testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled()"
+  ],
+  "gate_context": {
+    "gate_a": {
+      "passed": false,
+      "details": {
+        "compile_ok": false,
+        "impacted_failure_count": 0,
+        "impacted_failures": []
+      }
+    },
+    "gate_b": {
+      "passed": true,
+      "details": {
+        "unimpacted_failure_count": 0,
+        "unimpacted_failures": []
+      }
+    },
+    "gate_c": {
+      "passed": true,
+      "details": {
+        "contract_probes": {
+          "TYPE_WIDEN_WRAP.new_type_contract_roundtrip": true,
+          "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior": true,
+          "TYPE_WIDEN_WRAP.serialization_shape_compatible": true
+        },
+        "failed_contracts": []
+      }
+    },
+    "overall_valid": false,
+    "raw": {
+      "compile_exit_code": 124,
+      "impacted_failures": [],
+      "unimpacted_failures": [],
+      "contract_probes": {
+        "TYPE_WIDEN_WRAP.new_type_contract_roundtrip": true,
+        "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior": true,
+        "TYPE_WIDEN_WRAP.serialization_shape_compatible": true
+      }
+    },
+    "runtime": {
+      "mode": "real",
+      "details": {
+        "repo_id": "42949039",
+        "module_path": "herd-code/herd-service",
+        "test_selector": "SearchIndexUpdateHelperTest#testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled",
+        "test_and_jacoco_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -am -DfailIfNoTests=false -Dtest=SearchIndexUpdateHelperTest#testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled test org.jacoco:jacoco-maven-plugin:report"
+        ],
+        "test_and_jacoco_exit_code": 124,
+        "test_and_jacoco_stdout_tail": "WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.\nWARN: Please see http://www.slf4j.org/codes.html#release for an explanation.\n",
+        "test_and_jacoco_stderr_tail": "\nTIMEOUT: command exceeded 360 seconds.",
+        "pit_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-17",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -am -DfailIfNoTests=false -DtargetTests=SearchIndexUpdateHelperTest org.pitest:pitest-maven:mutationCoverage"
+        ],
+        "pit_exit_code": 124,
+        "pit_stdout_tail": "\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-",
+        "pit_stderr_tail": "Unable to find image 'maven:3.9.9-eclipse-temurin-17' locally\n3.9.9-eclipse-temurin-17: Pulling from library/maven\n955067be877d: Pulling fs layer\nd9815e77b54f: Pulling fs layer\nddcf5fb2d06c: Pulling fs layer\n7bbafedfaf52: Pulling fs layer\nb61b7669ae30: Pulling fs layer\nc70eff9bffbb: Pulling fs layer\ne778c13590fd: Pulling fs layer\n3fa0bcda0f1d: Pulling fs layer\n2d56ad71dc3b: Pulling fs layer\na2e6b84f057b: Download complete\n2d56ad71dc3b: Download complete\nc70eff9bffbb: Download complete\nd9815e77b54f: Download complete\n955067be877d: Download complete\n3fa0bcda0f1d: Download complete\nb510c5750cf6: Download complete\ne778c13590fd: Download complete\nddcf5fb2d06c: Download complete\n7bbafedfaf52: Download complete\n7bbafedfaf52: Pull complete\nb61b7669ae30: Download complete\nb61b7669ae30: Pull complete\nc70eff9bffbb: Pull complete\nd9815e77b54f: Pull complete\nddcf5fb2d06c: Pull complete\ne778c13590fd: Pull complete\n3fa0bcda0f1d: Pull complete\n2d56ad71dc3b: Pull complete\n955067be877d: Pull complete\nDigest: sha256:f58d59b6273e785ac0a4477f6e9b5ba1d7731c75b906c0f7b34076f1851318cc\nStatus: Downloaded newer image for maven:3.9.9-eclipse-temurin-17\n7:42:28 AM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.\n7:42:47 AM PIT >> INFO : Created 382 mutation test units in pre scan\n7:42:57 AM PIT >> INFO : No test classes identified to scan\n7:42:57 AM PIT >> INFO : Calculated coverage in 9 seconds.\n7:43:24 AM PIT >> INFO : Created 382 mutation test units\n\nTIMEOUT: command exceeded 360 seconds.",
+        "surefire_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\surefire-reports",
+        "jacoco_xml": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\site\\jacoco\\jacoco.xml",
+        "pit_reports_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\pit-reports",
+        "surefire_summary": {
+          "tests": 0,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "validity_status": "INVALID_SOURCE_EVOLUTION",
+  "invalid_reason": "Gate A/B failed: source evolution invalid for scoring.",
+  "validity_eligible_for_scoring": false,
+  "agent_context": {}
+}

@@ -1,0 +1,65 @@
+{
+  "run_id": "RUN-SCN-42949039_430-regenerative",
+  "scenario_id": "SCN-42949039_430",
+  "pair_id": "42949039_430",
+  "approach": "regenerative",
+  "evolution_family": "EXCEPTION_CONTRACT",
+  "attempts_used": 2,
+  "wall_clock_seconds": 7e-05,
+  "health": {
+    "compile_status": "PASS",
+    "pass_rate": 1.0
+  },
+  "coverage": {
+    "jacoco_delta": 0.0
+  },
+  "mutation": {
+    "pit_delta": 0.0
+  },
+  "quarantined_tests": [],
+  "gate_context": {
+    "gate_a": {
+      "passed": true,
+      "details": {
+        "compile_ok": true,
+        "impacted_failure_count": 1,
+        "impacted_failures": [
+          "SearchIndexUpdateHelperTest.testModifyTagsInSearchIndex():expected_failure_after_evolution"
+        ]
+      }
+    },
+    "gate_b": {
+      "passed": true,
+      "details": {
+        "unimpacted_failure_count": 0,
+        "unimpacted_failures": []
+      }
+    },
+    "gate_c": {
+      "passed": true,
+      "details": {
+        "contract_probes": {
+          "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present": true,
+          "ERROR_METADATA_ENRICHMENT.metadata_values_stable": true
+        },
+        "failed_contracts": []
+      }
+    },
+    "overall_valid": true,
+    "raw": {
+      "compile_exit_code": 0,
+      "impacted_failures": [
+        "SearchIndexUpdateHelperTest.testModifyTagsInSearchIndex():expected_failure_after_evolution"
+      ],
+      "unimpacted_failures": [],
+      "contract_probes": {
+        "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present": true,
+        "ERROR_METADATA_ENRICHMENT.metadata_values_stable": true
+      }
+    }
+  },
+  "validity_status": "VALID",
+  "invalid_reason": "",
+  "validity_eligible_for_scoring": true,
+  "agent_context": {}
+}

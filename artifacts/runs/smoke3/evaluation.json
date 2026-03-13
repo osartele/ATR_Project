@@ -1,0 +1,37 @@
+{
+  "comparative_results_valid_only": {
+    "total_valid_runs": 2,
+    "approaches": {
+      "healing": {
+        "run_count": 1,
+        "avg_pass_rate": 1.0,
+        "avg_jacoco_delta": 0.0,
+        "avg_pit_delta": 0.0,
+        "quarantine_count": 0
+      },
+      "regenerative": {
+        "run_count": 1,
+        "avg_pass_rate": 1.0,
+        "avg_jacoco_delta": 0.0,
+        "avg_pit_delta": 0.0,
+        "quarantine_count": 0
+      }
+    }
+  },
+  "excluded_invalid_scenarios": {
+    "count": 0,
+    "invalid_reason_counts": {},
+    "runs": []
+  },
+  "integrity_tables": {
+    "gate_pass_rates_by_family": {
+      "EXCEPTION_CONTRACT": {
+        "total_runs": 2,
+        "gate_a_pass_rate": 1.0,
+        "gate_b_pass_rate": 1.0,
+        "gate_c_pass_rate": 1.0
+      }
+    },
+    "total_runs": 2
+  }
+}
