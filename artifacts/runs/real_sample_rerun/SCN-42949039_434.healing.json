@@ -1,0 +1,222 @@
+{
+  "run_id": "RUN-SCN-42949039_434-healing",
+  "scenario_id": "SCN-42949039_434",
+  "pair_id": "42949039_434",
+  "approach": "healing",
+  "evolution_family": "API_TYPE",
+  "attempts_used": 2,
+  "wall_clock_seconds": 0.00073,
+  "health": {
+    "compile_status": "PASS",
+    "pass_rate": 1.0
+  },
+  "coverage": {
+    "jacoco_delta": 0.0
+  },
+  "mutation": {
+    "pit_delta": 0.0
+  },
+  "quarantined_tests": [],
+  "gate_context": {
+    "gate_a": {
+      "passed": false,
+      "details": {
+        "compile_ok": true,
+        "impacted_failure_count": 0,
+        "impacted_failures": [],
+        "gate_a_policy": "BREAKING_EXPECTED",
+        "requires_impacted_failure": true
+      }
+    },
+    "gate_b": {
+      "passed": true,
+      "details": {
+        "unimpacted_failure_count": 0,
+        "unimpacted_failures": []
+      }
+    },
+    "gate_c": {
+      "passed": true,
+      "details": {
+        "contract_probes": {
+          "TYPE_WIDEN_WRAP.new_type_contract_roundtrip": true,
+          "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior": true,
+          "TYPE_WIDEN_WRAP.serialization_shape_compatible": true
+        },
+        "failed_contracts": []
+      }
+    },
+    "overall_valid": false,
+    "raw": {
+      "compile_exit_code": 0,
+      "impacted_failures": [],
+      "unimpacted_failures": [],
+      "contract_probes": {
+        "TYPE_WIDEN_WRAP.new_type_contract_roundtrip": true,
+        "TYPE_WIDEN_WRAP.legacy_type_bridge_behavior": true,
+        "TYPE_WIDEN_WRAP.serialization_shape_compatible": true
+      },
+      "gate_a_policy": "BREAKING_EXPECTED",
+      "gate_a_requires_impacted_failure": true
+    },
+    "runtime": {
+      "mode": "real",
+      "cache_hit": true,
+      "cacheable": true,
+      "guard_blocked": false,
+      "details": {
+        "repo_id": "42949039",
+        "module_path": "herd-code/herd-service",
+        "container_cleanup": {
+          "status": "ok",
+          "found_count": 0,
+          "removed_ids": [],
+          "failed_ids": [],
+          "list_exit_code": 0,
+          "list_stderr_tail": ""
+        },
+        "container_environment": {
+          "AWS_REGION": "us-east-1",
+          "AWS_DEFAULT_REGION": "us-east-1",
+          "AWS_EC2_METADATA_DISABLED": "true"
+        },
+        "maven_cache_dir": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2",
+        "bootstrap_marker_file": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_bootstrap_markers\\42949039__herd-code_herd-service__maven_3.9.9-eclipse-temurin-8.ok",
+        "bootstrap_cache_hit": true,
+        "bootstrap_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "--label",
+          "atsync.runtime=1",
+          "--label",
+          "atsync.workspace=0dc50ab505c01e13",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -T 1C -pl \"herd-code/herd-service\" -am -DskipTests -DskipITs -DfailIfNoTests=false -Dmaven.javadoc.skip=true install"
+        ],
+        "bootstrap_exit_code": 0,
+        "bootstrap_stdout_tail": "bootstrap skipped (marker exists)",
+        "bootstrap_stderr_tail": "",
+        "test_selector": "StorageFileDaoHelperTest#testGetStorageFileEntity",
+        "test_and_jacoco_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "--label",
+          "atsync.runtime=1",
+          "--label",
+          "atsync.workspace=0dc50ab505c01e13",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -DfailIfNoTests=false -Dmaven.test.failure.ignore=true -Dtest=StorageFileDaoHelperTest#testGetStorageFileEntity test org.jacoco:jacoco-maven-plugin:report"
+        ],
+        "test_and_jacoco_exit_code": 0,
+        "test_and_jacoco_stdout_tail": "",
+        "test_and_jacoco_stderr_tail": "",
+        "test_phase_passed_for_pit": true,
+        "pit_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "--label",
+          "atsync.runtime=1",
+          "--label",
+          "atsync.workspace=0dc50ab505c01e13",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -DfailIfNoTests=false -DtargetTests=StorageFileDaoHelperTest org.pitest:pitest-maven:mutationCoverage"
+        ],
+        "pit_exit_code": 1,
+        "pit_stdout_tail": "che/maven/doxia/doxia-core/1.11.1/doxia-core-1.11.1.jar\n[ERROR] urls[35] = file:/root/.m2/repository/org/apache/xbean/xbean-reflect/3.7/xbean-reflect-3.7.jar\n[ERROR] urls[36] = file:/root/.m2/repository/com/google/collections/google-collections/1.0/google-collections-1.0.jar\n[ERROR] urls[37] = file:/root/.m2/repository/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar\n[ERROR] urls[38] = file:/root/.m2/repository/commons-codec/commons-codec/1.11/commons-codec-1.11.jar\n[ERROR] urls[39] = file:/root/.m2/repository/org/apache/httpcomponents/httpcore/4.4.14/httpcore-4.4.14.jar\n[ERROR] urls[40] = file:/root/.m2/repository/org/apache/maven/doxia/doxia-site-renderer/1.11.1/doxia-site-renderer-1.11.1.jar\n[ERROR] urls[41] = file:/root/.m2/repository/org/apache/maven/doxia/doxia-skin-model/1.11.1/doxia-skin-model-1.11.1.jar\n[ERROR] urls[42] = file:/root/.m2/repository/org/apache/maven/doxia/doxia-module-xhtml/1.11.1/doxia-module-xhtml-1.11.1.jar\n[ERROR] urls[43] = file:/root/.m2/repository/org/apache/maven/doxia/doxia-module-xhtml5/1.11.1/doxia-module-xhtml5-1.11.1.jar\n[ERROR] urls[44] = file:/root/.m2/repository/org/codehaus/plexus/plexus-i18n/1.0-beta-10/plexus-i18n-1.0-beta-10.jar\n[ERROR] urls[45] = file:/root/.m2/repository/org/codehaus/plexus/plexus-velocity/1.2/plexus-velocity-1.2.jar\n[ERROR] urls[46] = file:/root/.m2/repository/org/apache/velocity/velocity/1.7/velocity-1.7.jar\n[ERROR] urls[47] = file:/root/.m2/repository/commons-lang/commons-lang/2.4/commons-lang-2.4.jar\n[ERROR] urls[48] = file:/root/.m2/repository/org/apache/velocity/velocity-tools/2.0/velocity-tools-2.0.jar\n[ERROR] urls[49] = file:/root/.m2/repository/commons-digester/commons-digester/1.8/commons-digester-1.8.jar\n[ERROR] urls[50] = file:/root/.m2/repository/commons-chain/commons-chain/1.1/commons-chain-1.1.jar\n[ERROR] urls[51] = file:/root/.m2/repository/dom4j/dom4j/1.1/dom4j-1.1.jar\n[ERROR] urls[52] = file:/root/.m2/repository/oro/oro/2.0.8/oro-2.0.8.jar\n[ERROR] urls[53] = file:/root/.m2/repository/org/apache/maven/surefire/surefire-booter/3.2.5/surefire-booter-3.2.5.jar\n[ERROR] urls[54] = file:/root/.m2/repository/org/apache/maven/surefire/surefire-api/3.2.5/surefire-api-3.2.5.jar\n[ERROR] urls[55] = file:/root/.m2/repository/org/apache/maven/surefire/surefire-logger-api/3.2.5/surefire-logger-api-3.2.5.jar\n[ERROR] urls[56] = file:/root/.m2/repository/org/apache/maven/surefire/surefire-extensions-spi/3.2.5/surefire-extensions-spi-3.2.5.jar\n[ERROR] urls[57] = file:/root/.m2/repository/org/apache/maven/surefire/maven-surefire-common/3.2.5/maven-surefire-common-3.2.5.jar\n[ERROR] urls[58] = file:/root/.m2/repository/org/apache/maven/surefire/surefire-extensions-api/3.2.5/surefire-extensions-api-3.2.5.jar\n[ERROR] urls[59] = file:/root/.m2/repository/org/apache/maven/shared/maven-common-artifact-filters/3.1.1/maven-common-artifact-filters-3.1.1.jar\n[ERROR] urls[60] = file:/root/.m2/repository/org/codehaus/plexus/plexus-java/1.2.0/plexus-java-1.2.0.jar\n[ERROR] urls[61] = file:/root/.m2/repository/com/thoughtworks/qdox/qdox/2.0.3/qdox-2.0.3.jar\n[ERROR] urls[62] = file:/root/.m2/repository/org/apache/maven/surefire/surefire-shared-utils/3.2.5/surefire-shared-utils-3.2.5.jar\n[ERROR] urls[63] = file:/root/.m2/repository/org/slf4j/jul-to-slf4j/1.7.12/jul-to-slf4j-1.7.12.jar\n[ERROR] urls[64] = file:/root/.m2/repository/uk/org/lidalia/sysout-over-slf4j/1.0.2/sysout-over-slf4j-1.0.2.jar\n[ERROR] Number of foreign imports: 1\n[ERROR] import: Entry[import  from realm ClassRealm[maven.api, parent: null]]\n[ERROR] \n[ERROR] -----------------------------------------------------\n[ERROR] \n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginContainerException\n",
+        "pit_stderr_tail": "",
+        "surefire_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\surefire-reports",
+        "jacoco_xml": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\site\\jacoco\\jacoco.xml",
+        "pit_reports_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\pit-reports",
+        "surefire_summary": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "evolution_materialization": {
+          "focal_file_host_path": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\src\\main\\java\\org\\finra\\herd\\service\\helper\\StorageFileDaoHelper.java",
+          "before": {
+            "exists": true,
+            "path": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\src\\main\\java\\org\\finra\\herd\\service\\helper\\StorageFileDaoHelper.java",
+            "sha256": "e83ac0b639623b5ebce8cb2193042ce949ec8967d524bff23bc753b3c16ce914",
+            "size_bytes": 6278,
+            "mtime_utc": "2026-03-08T22:32:10.872590+00:00",
+            "encoding": "utf-8",
+            "line_count": 151
+          },
+          "after": {
+            "exists": true,
+            "path": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\src\\main\\java\\org\\finra\\herd\\service\\helper\\StorageFileDaoHelper.java",
+            "sha256": "c8333f36d28062d3de32297768ff7ae34922f718beb8fdcb8a567b400ef2bacf",
+            "size_bytes": 6388,
+            "mtime_utc": "2026-03-14T01:57:49.690260+00:00",
+            "encoding": "utf-8",
+            "line_count": 152
+          },
+          "apply_stage": {
+            "status": "applied",
+            "message": "Evolution marker inserted into focal method body.",
+            "materialized": true,
+            "changed": true,
+            "method_name": "getStorageFileEntity",
+            "focal_file_host_path": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\src\\main\\java\\org\\finra\\herd\\service\\helper\\StorageFileDaoHelper.java",
+            "before_sha256": "d27d85cfa308f40ebc58e2334b3ecc33af36d5e9df52506387e33822d25546c6",
+            "after_sha256": "f4fd28075b6a78b05a9e02db57166977d9e59ad3ef5b9de36646d509466a0d98"
+          },
+          "materialized": true,
+          "verification_status": "materialized",
+          "diff_excerpt": "--- focal_before\n+++ focal_after\n@@ -103,6 +103,7 @@\n      */\n     public StorageFileEntity getStorageFileEntity(String storageName, String filePath) throws ObjectNotFoundException, IllegalArgumentException\n     {\n+        // ATSYNC_EVOLUTION_APPLIED scenario=SCN-42949039_434 operator=TYPE_WIDEN_WRAP approach=regenerative\n         StorageFileEntity storageFileEntity = storageFileDao.getStorageFileByStorageNameAndFilePath(storageName, filePath);\n \n         if (storageFileEntity == null)"
+        }
+      }
+    }
+  },
+  "validity_status": "INVALID_SOURCE_EVOLUTION",
+  "invalid_reason": "Gate A/B failed: source evolution invalid for scoring.",
+  "validity_eligible_for_scoring": false,
+  "agent_context": {}
+}

@@ -50,6 +50,19 @@ class ValidityGateTests(unittest.TestCase):
         decision = evaluate_validity(ctx)
         self.assertEqual(ValidityStatus.INVALID_OPERATOR_CONTRACT, decision.status)
 
+    def test_valid_when_non_breaking_policy_allows_zero_impacted_failures(self) -> None:
+        ctx = GateContext(
+            compile_exit_code=0,
+            impacted_failures=[],
+            unimpacted_failures=[],
+            contract_probes={"contract.sig.v1": True},
+            gate_a_policy="NON_BREAKING_EXPECTED",
+            gate_a_requires_impacted_failure=False,
+        )
+        decision = evaluate_validity(ctx)
+        self.assertEqual(ValidityStatus.VALID, decision.status)
+        self.assertTrue(decision.gate_results.gate_a.passed)
+
 
 if __name__ == "__main__":
     unittest.main()

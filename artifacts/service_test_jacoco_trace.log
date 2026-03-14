@@ -1,0 +1,25 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< org.finra.herd:herd-service >---------------------
+[INFO] Building herd service 0.176.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.0.0:add-source (default) @ herd-service ---
+[INFO] Source directory: /workspace/repos/42949039/herd-code/herd-service/target/generated-sources added.
+[INFO] 
+[INFO] --- resources:3.0.2:resources (default-resources) @ herd-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /workspace/repos/42949039/herd-code/herd-service/src/main/resources
+[INFO] 
+[INFO] --- flatten:1.1.0:flatten (flatten) @ herd-service ---
+[INFO] Generating flattened POM of project org.finra.herd:herd-service:jar:0.176.0-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.7.0:compile (default-compile) @ herd-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.0.2:testResources (default-testResources) @ herd-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 17 resources
+[INFO] 
+[INFO] --- compiler:3.7.0:testCompile (default-testCompile) @ herd-service ---

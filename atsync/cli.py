@@ -11,7 +11,7 @@ from .mapping import generate_mapping_records, mapping_records_to_dict
 from .models import SyncApproach
 from .orchestration import Budget, SyncCoordinator
 from .reporting import build_evaluation_report, write_evaluation_report
-from .runtime import RuntimeConfig
+from .runtime import RuntimeConfig, prewarm_runtime_bootstrap
 from .run_pipeline import load_scenario_by_id, run_single_scenario, write_run_result
 from .sampling import load_selection_state, save_selection_state, select_next_sample_scenario
 from .scenarios import generate_scenarios, load_scenarios, write_scenarios
@@ -29,6 +29,9 @@ def _build_runtime_config(args: argparse.Namespace) -> RuntimeConfig:
         pit_image=args.runtime_pit_image,
         docker_executable_hint=args.runtime_docker_hint,
         docker_config_dir=args.runtime_docker_config,
+        maven_cache_dir=args.runtime_maven_cache,
+        bootstrap_marker_dir=args.runtime_bootstrap_marker_dir,
+        bootstrap_timeout_seconds=args.runtime_bootstrap_timeout,
     )
 
 
@@ -74,10 +77,35 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_runtime_prewarm(args: argparse.Namespace) -> int:
+    scenario = load_scenario_by_id(args.scenarios, args.scenario_id)
+    runtime_config = _build_runtime_config(args)
+    payload = prewarm_runtime_bootstrap(
+        scenario=scenario,
+        runtime_config=runtime_config,
+        host_workspace=args.runtime_workspace,
+        timeout_seconds=args.runtime_bootstrap_timeout,
+    )
+    body = json.dumps(payload, indent=2)
+    if args.out:
+        Path(args.out).write_text(body, encoding="utf-8")
+    else:
+        print(body)
+    return 0 if int(payload.get("bootstrap_exit_code", 1)) == 0 else 1
+
+
 def cmd_run_both(args: argparse.Namespace) -> int:
     scenario = load_scenario_by_id(args.scenarios, args.scenario_id)
     budget = Budget(max_attempts=args.max_attempts, max_seconds=args.max_seconds)
     runtime_config = _build_runtime_config(args) if args.real_runtime else None
+    prewarm_payload: dict[str, Any] | None = None
+    if args.real_runtime and args.runtime_prewarm and runtime_config is not None:
+        prewarm_payload = prewarm_runtime_bootstrap(
+            scenario=scenario,
+            runtime_config=runtime_config,
+            host_workspace=args.runtime_workspace,
+            timeout_seconds=args.runtime_bootstrap_timeout,
+        )
 
     coordinator = SyncCoordinator()
     results = coordinator.run_both(
@@ -101,6 +129,8 @@ def cmd_run_both(args: argparse.Namespace) -> int:
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    if prewarm_payload is not None:
+        (out_dir / "runtime_prewarm.json").write_text(json.dumps(prewarm_payload, indent=2), encoding="utf-8")
     for approach, run_result in results.items():
         out_path = out_dir / f"{scenario.scenario_id}.{approach.value}.json"
         write_run_result(out_path, run_result)
@@ -123,12 +153,21 @@ def cmd_sample_run(args: argparse.Namespace) -> int:
     scenario = load_scenario_by_id(args.scenarios, selection["scenario_id"])
     budget = Budget(max_attempts=args.max_attempts, max_seconds=args.max_seconds)
     runtime_config = _build_runtime_config(args) if args.real_runtime else None
+    prewarm_payload: dict[str, Any] | None = None
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     if not args.keep_existing:
         for json_file in out_dir.glob("*.json"):
             json_file.unlink()
+    if args.real_runtime and args.runtime_prewarm and runtime_config is not None:
+        prewarm_payload = prewarm_runtime_bootstrap(
+            scenario=scenario,
+            runtime_config=runtime_config,
+            host_workspace=args.runtime_workspace,
+            timeout_seconds=args.runtime_bootstrap_timeout,
+        )
+        (out_dir / "runtime_prewarm.json").write_text(json.dumps(prewarm_payload, indent=2), encoding="utf-8")
 
     coordinator = SyncCoordinator()
     results = coordinator.run_both(
@@ -159,6 +198,8 @@ def cmd_sample_run(args: argparse.Namespace) -> int:
         "selected_evolution_family": selection["evolution_family"],
         "selection_counts": selection["counts"],
         "selection_state_path": str(Path(args.selection_state).resolve()),
+        "runtime_prewarm_enabled": bool(args.runtime_prewarm),
+        "runtime_prewarm_file": str((out_dir / "runtime_prewarm.json").resolve()) if prewarm_payload else None,
     }
     (out_dir / "sample_metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
 
@@ -219,7 +260,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--runtime-image", default="maven:3.9.9-eclipse-temurin-8", help="Docker image used for runtime execution")
     run_parser.add_argument(
         "--runtime-pit-image",
-        default="maven:3.9.9-eclipse-temurin-17",
+        default="maven:3.9.9-eclipse-temurin-8",
         help="Docker image used for PIT execution",
     )
     run_parser.add_argument(
@@ -231,7 +272,60 @@ def build_parser() -> argparse.ArgumentParser:
         "--runtime-docker-config",
         help="Optional DOCKER_CONFIG directory (useful when Docker credential helper is unavailable)",
     )
+    run_parser.add_argument(
+        "--runtime-maven-cache",
+        help="Optional host directory mounted as Maven cache (/root/.m2) for persistent dependency reuse",
+    )
+    run_parser.add_argument(
+        "--runtime-bootstrap-marker-dir",
+        help="Optional host directory for one-time bootstrap completion markers",
+    )
+    run_parser.add_argument(
+        "--runtime-bootstrap-timeout",
+        type=int,
+        default=1800,
+        help="Timeout (seconds) for one-time module bootstrap install",
+    )
     run_parser.set_defaults(func=cmd_run)
+
+    prewarm_parser = subparsers.add_parser(
+        "runtime-prewarm",
+        help="Prewarm one scenario module runtime bootstrap marker",
+    )
+    prewarm_parser.add_argument("--scenarios", required=True, help="Path to generated scenarios JSON")
+    prewarm_parser.add_argument("--scenario-id", required=True, help="Scenario ID (e.g., SCN-42949039_429)")
+    prewarm_parser.add_argument("--runtime-workspace", default=".", help="Host workspace mounted into Docker at /workspace")
+    prewarm_parser.add_argument("--runtime-image", default="maven:3.9.9-eclipse-temurin-8", help="Docker image used for runtime execution")
+    prewarm_parser.add_argument(
+        "--runtime-pit-image",
+        default="maven:3.9.9-eclipse-temurin-8",
+        help="Docker image used for PIT execution",
+    )
+    prewarm_parser.add_argument(
+        "--runtime-docker-hint",
+        default=r"C:\Program Files\Docker\Docker\resources\bin\docker.exe",
+        help="Fallback Docker executable path when docker is not on PATH",
+    )
+    prewarm_parser.add_argument(
+        "--runtime-docker-config",
+        help="Optional DOCKER_CONFIG directory (useful when Docker credential helper is unavailable)",
+    )
+    prewarm_parser.add_argument(
+        "--runtime-maven-cache",
+        help="Optional host directory mounted as Maven cache (/root/.m2) for persistent dependency reuse",
+    )
+    prewarm_parser.add_argument(
+        "--runtime-bootstrap-marker-dir",
+        help="Optional host directory for one-time bootstrap completion markers",
+    )
+    prewarm_parser.add_argument(
+        "--runtime-bootstrap-timeout",
+        type=int,
+        default=1800,
+        help="Timeout (seconds) for one-time module bootstrap install",
+    )
+    prewarm_parser.add_argument("--out", help="Optional output path for runtime prewarm result JSON")
+    prewarm_parser.set_defaults(func=cmd_runtime_prewarm)
 
     run_both_parser = subparsers.add_parser("run-both", help="Run both regenerative and healing for fairness")
     run_both_parser.add_argument("--scenarios", required=True, help="Path to generated scenarios JSON")
@@ -251,7 +345,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_both_parser.add_argument("--runtime-image", default="maven:3.9.9-eclipse-temurin-8", help="Docker image used for runtime execution")
     run_both_parser.add_argument(
         "--runtime-pit-image",
-        default="maven:3.9.9-eclipse-temurin-17",
+        default="maven:3.9.9-eclipse-temurin-8",
         help="Docker image used for PIT execution",
     )
     run_both_parser.add_argument(
@@ -262,6 +356,25 @@ def build_parser() -> argparse.ArgumentParser:
     run_both_parser.add_argument(
         "--runtime-docker-config",
         help="Optional DOCKER_CONFIG directory (useful when Docker credential helper is unavailable)",
+    )
+    run_both_parser.add_argument(
+        "--runtime-maven-cache",
+        help="Optional host directory mounted as Maven cache (/root/.m2) for persistent dependency reuse",
+    )
+    run_both_parser.add_argument(
+        "--runtime-bootstrap-marker-dir",
+        help="Optional host directory for one-time bootstrap completion markers",
+    )
+    run_both_parser.add_argument(
+        "--runtime-bootstrap-timeout",
+        type=int,
+        default=1800,
+        help="Timeout (seconds) for one-time module bootstrap install",
+    )
+    run_both_parser.add_argument(
+        "--runtime-prewarm",
+        action="store_true",
+        help="Prewarm selected scenario bootstrap marker before running both approaches",
     )
     run_both_parser.set_defaults(func=cmd_run_both)
 
@@ -292,7 +405,7 @@ def build_parser() -> argparse.ArgumentParser:
     sample_run_parser.add_argument("--runtime-image", default="maven:3.9.9-eclipse-temurin-8", help="Docker image used for runtime execution")
     sample_run_parser.add_argument(
         "--runtime-pit-image",
-        default="maven:3.9.9-eclipse-temurin-17",
+        default="maven:3.9.9-eclipse-temurin-8",
         help="Docker image used for PIT execution",
     )
     sample_run_parser.add_argument(
@@ -303,6 +416,25 @@ def build_parser() -> argparse.ArgumentParser:
     sample_run_parser.add_argument(
         "--runtime-docker-config",
         help="Optional DOCKER_CONFIG directory (useful when Docker credential helper is unavailable)",
+    )
+    sample_run_parser.add_argument(
+        "--runtime-maven-cache",
+        help="Optional host directory mounted as Maven cache (/root/.m2) for persistent dependency reuse",
+    )
+    sample_run_parser.add_argument(
+        "--runtime-bootstrap-marker-dir",
+        help="Optional host directory for one-time bootstrap completion markers",
+    )
+    sample_run_parser.add_argument(
+        "--runtime-bootstrap-timeout",
+        type=int,
+        default=1800,
+        help="Timeout (seconds) for one-time module bootstrap install",
+    )
+    sample_run_parser.add_argument(
+        "--runtime-prewarm",
+        action="store_true",
+        help="Prewarm selected scenario bootstrap marker before running both approaches",
     )
     sample_run_parser.add_argument("--evaluation-out", help="Optional output path for sample evaluation JSON")
     sample_run_parser.add_argument("--keep-existing", action="store_true", help="Keep existing JSON files in out-dir instead of cleaning first")

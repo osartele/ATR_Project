@@ -1,20 +1,100 @@
 from __future__ import annotations
 
+import difflib
+import hashlib
 import json
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from .contracts import default_contract_probe_results
-from .gates import GateContext, evaluate_validity
+from .evolution_apply import apply_evolution, resolve_focal_source_path
+from .gates import (
+    GateContext,
+    evaluate_validity,
+    gate_a_policy_for_operator,
+    gate_a_requires_impacted_failure,
+)
 from .models import EvolutionFamily, RunResult, ScenarioSpec, SyncApproach, ValidityStatus
-from .runtime import RuntimeConfig, run_real_measurements
+from .runtime import RealRuntimeResult, RuntimeConfig, run_real_measurements
 from .specialists import run_specialist
 
 
 DEFAULT_MAX_ATTEMPTS = 2
 DEFAULT_MAX_SECONDS = 300.0
 _REAL_RUNTIME_CACHE: dict[tuple[Any, ...], Any] = {}
+
+
+def _snapshot_file_state(path: Path) -> tuple[dict[str, Any], str | None]:
+    if not path.exists():
+        return {"exists": False, "path": str(path)}, None
+
+    payload = path.read_bytes()
+    stat = path.stat()
+    state: dict[str, Any] = {
+        "exists": True,
+        "path": str(path),
+        "sha256": hashlib.sha256(payload).hexdigest(),
+        "size_bytes": len(payload),
+        "mtime_utc": datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat(),
+    }
+    try:
+        text = payload.decode("utf-8")
+    except UnicodeDecodeError:
+        state["encoding"] = "binary_or_non_utf8"
+        return state, None
+
+    state["encoding"] = "utf-8"
+    state["line_count"] = text.count("\n") + (1 if text else 0)
+    return state, text
+
+
+def _collect_evolution_materialization(
+    scenario: ScenarioSpec,
+    approach: SyncApproach,
+    runtime_workspace: str | Path,
+) -> dict[str, Any]:
+    focal_path = resolve_focal_source_path(scenario, runtime_workspace)
+    before_state, before_text = _snapshot_file_state(focal_path)
+    apply_stage = apply_evolution(
+        scenario=scenario,
+        approach=approach,
+        runtime_workspace=runtime_workspace,
+    )
+    after_state, after_text = _snapshot_file_state(focal_path)
+
+    before_hash = before_state.get("sha256")
+    after_hash = after_state.get("sha256")
+    hash_changed = bool(before_hash and after_hash and before_hash != after_hash)
+    materialized = bool(apply_stage.get("materialized")) or hash_changed
+
+    diff_excerpt = ""
+    if materialized and before_text is not None and after_text is not None:
+        diff_lines = list(
+            difflib.unified_diff(
+                before_text.splitlines(),
+                after_text.splitlines(),
+                fromfile="focal_before",
+                tofile="focal_after",
+                lineterm="",
+            )
+        )
+        max_lines = 120
+        if len(diff_lines) > max_lines:
+            diff_excerpt = "\n".join(diff_lines[:max_lines]) + f"\n... truncated {len(diff_lines) - max_lines} diff lines ..."
+        else:
+            diff_excerpt = "\n".join(diff_lines)
+
+    return {
+        "focal_file_host_path": str(focal_path),
+        "before": before_state,
+        "after": after_state,
+        "apply_stage": apply_stage,
+        "materialized": materialized,
+        "verification_status": "materialized" if materialized else "not_materialized",
+        "diff_excerpt": diff_excerpt,
+    }
 
 
 def _scenario_from_dict(data: dict[str, Any]) -> ScenarioSpec:
@@ -54,6 +134,8 @@ def _default_gate_context(scenario: ScenarioSpec) -> GateContext:
             scenario_id=scenario.scenario_id,
             passed=True,
         ),
+        gate_a_policy=gate_a_policy_for_operator(scenario.operator_id),
+        gate_a_requires_impacted_failure=gate_a_requires_impacted_failure(scenario.operator_id),
     )
 
 
@@ -65,11 +147,19 @@ def _gate_context_from_dict(data: dict[str, Any], scenario: ScenarioSpec) -> Gat
     if not contract_probes:
         contract_probes = {scenario.operator_contract_id: False}
 
+    raw_requires = data.get("gate_a_requires_impacted_failure", gate_a_requires_impacted_failure(scenario.operator_id))
+    if isinstance(raw_requires, str):
+        requires_impacted = raw_requires.strip().lower() in {"1", "true", "yes", "y"}
+    else:
+        requires_impacted = bool(raw_requires)
+
     return GateContext(
         compile_exit_code=int(data.get("compile_exit_code", 1)),
         impacted_failures=impacted,
         unimpacted_failures=unimpacted,
         contract_probes=contract_probes,
+        gate_a_policy=str(data.get("gate_a_policy", gate_a_policy_for_operator(scenario.operator_id))),
+        gate_a_requires_impacted_failure=requires_impacted,
     )
 
 
@@ -109,14 +199,41 @@ def run_single_scenario(
             resolved_runtime_config,
         )
         runtime_outcome = _REAL_RUNTIME_CACHE.get(cache_key)
+        runtime_cache_hit = runtime_outcome is not None
+        runtime_cacheable = True
         if runtime_outcome is None:
-            runtime_outcome = run_real_measurements(
+            evolution_materialization = _collect_evolution_materialization(
                 scenario=scenario,
-                runtime_config=resolved_runtime_config,
-                host_workspace=runtime_workspace,
-                timeout_seconds=runtime_timeout,
+                approach=approach,
+                runtime_workspace=runtime_workspace,
             )
-            _REAL_RUNTIME_CACHE[cache_key] = runtime_outcome
+            if not evolution_materialization.get("materialized", False):
+                runtime_outcome = RealRuntimeResult(
+                    compile_exit_code=1,
+                    impacted_failures=[],
+                    unimpacted_failures=[],
+                    pass_rate=0.0,
+                    jacoco_delta=0.0,
+                    pit_delta=0.0,
+                    details={
+                        "execution_status": "skipped_no_materialization",
+                        "skip_reason": "Evolution did not materialize; runtime execution skipped.",
+                        "evolution_materialization": evolution_materialization,
+                        "bootstrap_exit_code": 126,
+                    },
+                )
+            else:
+                runtime_outcome = run_real_measurements(
+                    scenario=scenario,
+                    runtime_config=resolved_runtime_config,
+                    host_workspace=runtime_workspace,
+                    timeout_seconds=runtime_timeout,
+                )
+                runtime_outcome.details["evolution_materialization"] = evolution_materialization
+            bootstrap_exit = int(runtime_outcome.details.get("bootstrap_exit_code", runtime_outcome.compile_exit_code))
+            runtime_cacheable = runtime_outcome.compile_exit_code != 124 and bootstrap_exit != 124
+            if runtime_cacheable:
+                _REAL_RUNTIME_CACHE[cache_key] = runtime_outcome
         context = GateContext(
             compile_exit_code=runtime_outcome.compile_exit_code,
             impacted_failures=runtime_outcome.impacted_failures,
@@ -126,13 +243,22 @@ def run_single_scenario(
                 scenario_id=scenario.scenario_id,
                 passed=True,
             ),
+            gate_a_policy=gate_a_policy_for_operator(scenario.operator_id),
+            gate_a_requires_impacted_failure=gate_a_requires_impacted_failure(scenario.operator_id),
         )
         measured_metrics = {
             "pass_rate": runtime_outcome.pass_rate,
             "jacoco_delta": runtime_outcome.jacoco_delta,
             "pit_delta": runtime_outcome.pit_delta,
         }
-        runtime_context = {"mode": "real", "details": runtime_outcome.details}
+        runtime_details = dict(runtime_outcome.details)
+        runtime_context = {
+            "mode": "real",
+            "cache_hit": runtime_cache_hit,
+            "cacheable": runtime_cacheable,
+            "guard_blocked": runtime_details.get("execution_status") == "skipped_no_materialization",
+            "details": runtime_details,
+        }
     else:
         context = _default_gate_context(scenario)
 
@@ -166,6 +292,8 @@ def run_single_scenario(
         "impacted_failures": context.impacted_failures,
         "unimpacted_failures": context.unimpacted_failures,
         "contract_probes": context.contract_probes,
+        "gate_a_policy": context.gate_a_policy,
+        "gate_a_requires_impacted_failure": context.gate_a_requires_impacted_failure,
     }
     gate_context["runtime"] = runtime_context
 

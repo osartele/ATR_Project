@@ -10,6 +10,7 @@ Run commands from `C:\Users\osart\ATR_Project`:
 python run_atsync.py map --labels Classes2Test --out artifacts/mapping.json
 python run_atsync.py scenario generate --labels Classes2Test --out artifacts/scenarios.json
 python run_atsync.py run --scenarios artifacts/scenarios.json --scenario-id SCN-42949039_429 --approach regenerative --out artifacts/runs/run1.json
+python run_atsync.py runtime-prewarm --scenarios artifacts/scenarios.json --scenario-id SCN-42949039_429 --runtime-workspace . --runtime-maven-cache artifacts/runtime_m2 --runtime-bootstrap-marker-dir artifacts/runtime_bootstrap_markers --runtime-bootstrap-timeout 1800 --out artifacts/runs/prewarm.json
 python run_atsync.py run --scenarios artifacts/scenarios.json --scenario-id SCN-42949039_429 --approach healing --out artifacts/runs/run2.json --agent-mode
 python run_atsync.py run-both --scenarios artifacts/scenarios.json --scenario-id SCN-42949039_429 --out-dir artifacts/runs
 python run_atsync.py sample-run --scenarios artifacts/scenarios.json --out-dir artifacts/runs/sample_live --agent-mode

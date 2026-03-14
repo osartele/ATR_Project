@@ -30,6 +30,17 @@ class RunPipelineTests(unittest.TestCase):
             gate_results={},
         )
 
+    def _materialized_payload(self) -> dict[str, object]:
+        return {
+            "materialized": True,
+            "verification_status": "materialized",
+            "apply_stage": {"status": "applied"},
+            "before": {"sha256": "a"},
+            "after": {"sha256": "b"},
+            "diff_excerpt": "diff",
+            "focal_file_host_path": "C:/focal.java",
+        }
+
     def test_real_runtime_populates_gates_and_metrics(self) -> None:
         scenario = self._scenario()
         runtime_result = RealRuntimeResult(
@@ -42,7 +53,10 @@ class RunPipelineTests(unittest.TestCase):
             details={"repo_id": "42949039"},
         )
 
-        with mock.patch("atsync.run_pipeline.run_real_measurements", return_value=runtime_result) as mocked_real:
+        with (
+            mock.patch("atsync.run_pipeline._collect_evolution_materialization", return_value=self._materialized_payload()),
+            mock.patch("atsync.run_pipeline.run_real_measurements", return_value=runtime_result) as mocked_real,
+        ):
             result = run_single_scenario(
                 scenario=scenario,
                 approach=SyncApproach.REGENERATIVE,
@@ -61,6 +75,9 @@ class RunPipelineTests(unittest.TestCase):
             ["org.example.FooTest.testBar"],
             result.gate_context["raw"]["impacted_failures"],
         )
+        materialization = result.gate_context["runtime"]["details"]["evolution_materialization"]
+        self.assertEqual("materialized", materialization["verification_status"])
+        self.assertEqual("applied", materialization["apply_stage"]["status"])
 
     def test_gate_overrides_skip_real_runtime_execution(self) -> None:
         scenario = self._scenario()
@@ -94,7 +111,10 @@ class RunPipelineTests(unittest.TestCase):
             pit_delta=0.02,
             details={"repo_id": "42949039"},
         )
-        with mock.patch("atsync.run_pipeline.run_real_measurements", return_value=runtime_result) as mocked_real:
+        with (
+            mock.patch("atsync.run_pipeline._collect_evolution_materialization", return_value=self._materialized_payload()),
+            mock.patch("atsync.run_pipeline.run_real_measurements", return_value=runtime_result) as mocked_real,
+        ):
             run_single_scenario(
                 scenario=scenario,
                 approach=SyncApproach.REGENERATIVE,
@@ -110,6 +130,68 @@ class RunPipelineTests(unittest.TestCase):
                 runtime_workspace="C:/Users/osart/ATR_Project",
             )
         self.assertEqual(1, mocked_real.call_count)
+
+    def test_real_runtime_does_not_cache_timeout_outcomes(self) -> None:
+        scenario = self._scenario()
+        timeout_result = RealRuntimeResult(
+            compile_exit_code=124,
+            impacted_failures=[],
+            unimpacted_failures=[],
+            pass_rate=0.0,
+            jacoco_delta=0.0,
+            pit_delta=0.0,
+            details={"repo_id": "42949039", "bootstrap_exit_code": 124},
+        )
+        with (
+            mock.patch("atsync.run_pipeline._collect_evolution_materialization", return_value=self._materialized_payload()),
+            mock.patch("atsync.run_pipeline.run_real_measurements", return_value=timeout_result) as mocked_real,
+        ):
+            run_single_scenario(
+                scenario=scenario,
+                approach=SyncApproach.REGENERATIVE,
+                real_runtime=True,
+                runtime_config=RuntimeConfig(),
+                runtime_workspace="C:/Users/osart/ATR_Project",
+            )
+            run_single_scenario(
+                scenario=scenario,
+                approach=SyncApproach.HEALING,
+                real_runtime=True,
+                runtime_config=RuntimeConfig(),
+                runtime_workspace="C:/Users/osart/ATR_Project",
+            )
+        self.assertEqual(2, mocked_real.call_count)
+
+    def test_real_runtime_skips_execution_when_evolution_not_materialized(self) -> None:
+        scenario = self._scenario()
+        not_materialized = {
+            "materialized": False,
+            "verification_status": "not_materialized",
+            "apply_stage": {"status": "method_not_found"},
+            "before": {"sha256": "a"},
+            "after": {"sha256": "a"},
+            "diff_excerpt": "",
+            "focal_file_host_path": "C:/focal.java",
+        }
+        with (
+            mock.patch("atsync.run_pipeline._collect_evolution_materialization", return_value=not_materialized),
+            mock.patch("atsync.run_pipeline.run_real_measurements") as mocked_real,
+        ):
+            result = run_single_scenario(
+                scenario=scenario,
+                approach=SyncApproach.REGENERATIVE,
+                real_runtime=True,
+                runtime_config=RuntimeConfig(),
+                runtime_workspace="C:/Users/osart/ATR_Project",
+            )
+
+        mocked_real.assert_not_called()
+        self.assertEqual("FAIL", result.health["compile_status"])
+        self.assertTrue(result.gate_context["runtime"]["guard_blocked"])
+        self.assertEqual(
+            "skipped_no_materialization",
+            result.gate_context["runtime"]["details"]["execution_status"],
+        )
 
 
 if __name__ == "__main__":

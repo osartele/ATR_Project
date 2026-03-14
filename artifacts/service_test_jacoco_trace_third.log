@@ -1,0 +1,67 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< org.finra.herd:herd-service >---------------------
+[INFO] Building herd service 0.176.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.0.0:add-source (default) @ herd-service ---
+[INFO] Source directory: /workspace/repos/42949039/herd-code/herd-service/target/generated-sources added.
+[INFO] 
+[INFO] --- resources:3.0.2:resources (default-resources) @ herd-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /workspace/repos/42949039/herd-code/herd-service/src/main/resources
+[INFO] 
+[INFO] --- flatten:1.1.0:flatten (flatten) @ herd-service ---
+[INFO] Generating flattened POM of project org.finra.herd:herd-service:jar:0.176.0-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.7.0:compile (default-compile) @ herd-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.0.2:testResources (default-testResources) @ herd-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 17 resources
+[INFO] 
+[INFO] --- compiler:3.7.0:testCompile (default-testCompile) @ herd-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:2.20.1:test (default-test) @ herd-service ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.finra.herd.service.helper.SearchIndexUpdateHelperTest
+Using Log4J configuration location "classpath:herd-log4j-test.xml".
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 189.042 s <<< FAILURE! - in org.finra.herd.service.helper.SearchIndexUpdateHelperTest
+[ERROR] testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled(org.finra.herd.service.helper.SearchIndexUpdateHelperTest)  Time elapsed: 0.074 s  <<< ERROR!
+java.lang.IllegalStateException: Failed to load ApplicationContext
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jmsListenerContainerFactory' defined in org.finra.herd.service.config.ServiceSpringModuleConfig: Unsatisfied dependency expressed through method 'jmsListenerContainerFactory' parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jmsConnectionFactory' defined in org.finra.herd.service.config.ServiceSpringModuleConfig: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [javax.jms.ConnectionFactory]: Factory method 'jmsConnectionFactory' threw exception; nested exception is com.amazonaws.SdkClientException: Could not find region information for 'null' in SDK metadata.
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jmsConnectionFactory' defined in org.finra.herd.service.config.ServiceSpringModuleConfig: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [javax.jms.ConnectionFactory]: Factory method 'jmsConnectionFactory' threw exception; nested exception is com.amazonaws.SdkClientException: Could not find region information for 'null' in SDK metadata.
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [javax.jms.ConnectionFactory]: Factory method 'jmsConnectionFactory' threw exception; nested exception is com.amazonaws.SdkClientException: Could not find region information for 'null' in SDK metadata.
+Caused by: com.amazonaws.SdkClientException: Could not find region information for 'null' in SDK metadata.
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   SearchIndexUpdateHelperTest.testModifyTagInSearchIndexSearchIndexUpdateJmsListenerDisabled » IllegalState
+[INFO] 
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  05:33 min
+[INFO] Finished at: 2026-03-13T21:20:11Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.20.1:test (default-test) on project herd-service: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/repos/42949039/herd-code/herd-service/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date]-jvmRun[N].dump, [date].dumpstream and [date]-jvmRun[N].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

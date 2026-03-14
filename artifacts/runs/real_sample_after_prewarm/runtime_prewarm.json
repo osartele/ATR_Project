@@ -1,0 +1,39 @@
+{
+  "scenario_id": "SCN-42949039_432",
+  "repo_id": "42949039",
+  "module_path": "herd-code/herd-service",
+  "maven_cache_dir": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2",
+  "bootstrap_marker_file": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_bootstrap_markers\\42949039__herd-code_herd-service__maven_3.9.9-eclipse-temurin-8.ok",
+  "bootstrap_cache_hit": false,
+  "bootstrap_timeout_seconds": 900,
+  "bootstrap_command": [
+    "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+    "run",
+    "--rm",
+    "-v",
+    "C:\\Users\\osart\\ATR_Project:/workspace",
+    "-v",
+    "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+    "-e",
+    "AWS_DEFAULT_REGION=us-east-1",
+    "-e",
+    "AWS_EC2_METADATA_DISABLED=true",
+    "-e",
+    "AWS_REGION=us-east-1",
+    "-w",
+    "/workspace/repos/42949039",
+    "maven:3.9.9-eclipse-temurin-8",
+    "bash",
+    "-lc",
+    "mvn -q -T 1C -pl \"herd-code/herd-service\" -am -DskipTests -DskipITs -DfailIfNoTests=false -Dmaven.javadoc.skip=true install"
+  ],
+  "bootstrap_exit_code": 124,
+  "bootstrap_stdout_tail": "WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.\nWARN: Please see http://www.slf4j.org/codes.html#release for an explanation.\nWARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.\nWARN: Please see http://www.slf4j.org/codes.html#release for an explanation.\n",
+  "bootstrap_stderr_tail": "\nTIMEOUT: command exceeded 900 seconds.",
+  "container_environment": {
+    "AWS_REGION": "us-east-1",
+    "AWS_DEFAULT_REGION": "us-east-1",
+    "AWS_EC2_METADATA_DISABLED": "true"
+  },
+  "elapsed_seconds": 900.058256
+}

@@ -1,0 +1,224 @@
+{
+  "run_id": "RUN-SCN-42949039_430-regenerative",
+  "scenario_id": "SCN-42949039_430",
+  "pair_id": "42949039_430",
+  "approach": "regenerative",
+  "evolution_family": "EXCEPTION_CONTRACT",
+  "attempts_used": 2,
+  "wall_clock_seconds": 489.911077,
+  "health": {
+    "compile_status": "PASS",
+    "pass_rate": 0.0
+  },
+  "coverage": {
+    "jacoco_delta": 0.0
+  },
+  "mutation": {
+    "pit_delta": 0.0
+  },
+  "quarantined_tests": [],
+  "gate_context": {
+    "gate_a": {
+      "passed": true,
+      "details": {
+        "compile_ok": true,
+        "impacted_failure_count": 1,
+        "impacted_failures": [
+          "org.finra.herd.service.helper.SearchIndexUpdateHelperTest.testModifyTagsInSearchIndex"
+        ],
+        "gate_a_policy": "NON_BREAKING_EXPECTED",
+        "requires_impacted_failure": false
+      }
+    },
+    "gate_b": {
+      "passed": true,
+      "details": {
+        "unimpacted_failure_count": 0,
+        "unimpacted_failures": []
+      }
+    },
+    "gate_c": {
+      "passed": true,
+      "details": {
+        "contract_probes": {
+          "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present": true,
+          "ERROR_METADATA_ENRICHMENT.metadata_values_stable": true
+        },
+        "failed_contracts": []
+      }
+    },
+    "overall_valid": true,
+    "raw": {
+      "compile_exit_code": 0,
+      "impacted_failures": [
+        "org.finra.herd.service.helper.SearchIndexUpdateHelperTest.testModifyTagsInSearchIndex"
+      ],
+      "unimpacted_failures": [],
+      "contract_probes": {
+        "ERROR_METADATA_ENRICHMENT.error_metadata_fields_present": true,
+        "ERROR_METADATA_ENRICHMENT.metadata_values_stable": true
+      },
+      "gate_a_policy": "NON_BREAKING_EXPECTED",
+      "gate_a_requires_impacted_failure": false
+    },
+    "runtime": {
+      "mode": "real",
+      "cache_hit": false,
+      "cacheable": true,
+      "guard_blocked": false,
+      "details": {
+        "repo_id": "42949039",
+        "module_path": "herd-code/herd-service",
+        "container_cleanup": {
+          "status": "ok",
+          "found_count": 0,
+          "removed_ids": [],
+          "failed_ids": [],
+          "list_exit_code": 0,
+          "list_stderr_tail": ""
+        },
+        "container_environment": {
+          "AWS_REGION": "us-east-1",
+          "AWS_DEFAULT_REGION": "us-east-1",
+          "AWS_EC2_METADATA_DISABLED": "true"
+        },
+        "maven_cache_dir": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2",
+        "bootstrap_marker_file": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_bootstrap_markers\\42949039__herd-code_herd-service__maven_3.9.9-eclipse-temurin-8.ok",
+        "bootstrap_cache_hit": true,
+        "bootstrap_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "--label",
+          "atsync.runtime=1",
+          "--label",
+          "atsync.workspace=0dc50ab505c01e13",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -T 1C -pl \"herd-code/herd-service\" -am -DskipTests -DskipITs -DfailIfNoTests=false -Dmaven.javadoc.skip=true install"
+        ],
+        "bootstrap_exit_code": 0,
+        "bootstrap_stdout_tail": "bootstrap skipped (marker exists)",
+        "bootstrap_stderr_tail": "",
+        "test_selector": "SearchIndexUpdateHelperTest#testModifyTagsInSearchIndex",
+        "test_and_jacoco_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "--label",
+          "atsync.runtime=1",
+          "--label",
+          "atsync.workspace=0dc50ab505c01e13",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -DfailIfNoTests=false -Dmaven.test.failure.ignore=true -Dtest=SearchIndexUpdateHelperTest#testModifyTagsInSearchIndex test org.jacoco:jacoco-maven-plugin:report"
+        ],
+        "test_and_jacoco_exit_code": 0,
+        "test_and_jacoco_stdout_tail": "Using Log4J configuration location \"classpath:herd-log4j-test.xml\".\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 157.074 s <<< FAILURE! - in org.finra.herd.service.helper.SearchIndexUpdateHelperTest\n[ERROR] testModifyTagsInSearchIndex(org.finra.herd.service.helper.SearchIndexUpdateHelperTest)  Time elapsed: 0.075 s  <<< ERROR!\njava.lang.IllegalStateException: Failed to load ApplicationContext\nCaused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jmsListenerContainerFactory' defined in org.finra.herd.service.config.ServiceSpringModuleConfig: Unsatisfied dependency expressed through method 'jmsListenerContainerFactory' parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jmsConnectionFactory' defined in org.finra.herd.service.config.ServiceSpringModuleConfig: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [javax.jms.ConnectionFactory]: Factory method 'jmsConnectionFactory' threw exception; nested exception is com.amazonaws.SdkClientException: Could not find region information for 'null' in SDK metadata.\nCaused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jmsConnectionFactory' defined in org.finra.herd.service.config.ServiceSpringModuleConfig: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [javax.jms.ConnectionFactory]: Factory method 'jmsConnectionFactory' threw exception; nested exception is com.amazonaws.SdkClientException: Could not find region information for 'null' in SDK metadata.\nCaused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [javax.jms.ConnectionFactory]: Factory method 'jmsConnectionFactory' threw exception; nested exception is com.amazonaws.SdkClientException: Could not find region information for 'null' in SDK metadata.\nCaused by: com.amazonaws.SdkClientException: Could not find region information for 'null' in SDK metadata.\n\n[ERROR] Errors: \n[ERROR]   SearchIndexUpdateHelperTest.testModifyTagsInSearchIndex \u00c2\u00bb IllegalState Failed ...\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] There are test failures.\n\nPlease refer to /workspace/repos/42949039/herd-code/herd-service/target/surefire-reports for the individual test results.\nPlease refer to dump files (if any exist) [date]-jvmRun[N].dump, [date].dumpstream and [date]-jvmRun[N].dumpstream.\n",
+        "test_and_jacoco_stderr_tail": "",
+        "test_phase_passed_for_pit": false,
+        "pit_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "--label",
+          "atsync.runtime=1",
+          "--label",
+          "atsync.workspace=0dc50ab505c01e13",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -DfailIfNoTests=false -DtargetTests=SearchIndexUpdateHelperTest org.pitest:pitest-maven:mutationCoverage"
+        ],
+        "pit_exit_code": 125,
+        "pit_stdout_tail": "",
+        "pit_stderr_tail": "Skipped PIT because bootstrap failed or test phase had failures/errors.",
+        "surefire_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\surefire-reports",
+        "jacoco_xml": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\site\\jacoco\\jacoco.xml",
+        "pit_reports_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\pit-reports",
+        "surefire_summary": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        "evolution_materialization": {
+          "focal_file_host_path": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\src\\main\\java\\org\\finra\\herd\\service\\helper\\SearchIndexUpdateHelper.java",
+          "before": {
+            "exists": true,
+            "path": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\src\\main\\java\\org\\finra\\herd\\service\\helper\\SearchIndexUpdateHelper.java",
+            "sha256": "537f0b9fcee9bbabb7177660be8dce95229e706208f1834ecfc655423b268408",
+            "size_bytes": 7662,
+            "mtime_utc": "2026-03-08T22:32:10.863558+00:00",
+            "encoding": "utf-8",
+            "line_count": 180
+          },
+          "after": {
+            "exists": true,
+            "path": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\src\\main\\java\\org\\finra\\herd\\service\\helper\\SearchIndexUpdateHelper.java",
+            "sha256": "6f75b73eef54a0aaf4d058b7ce68dd3199151e7448e452a40aa02701e352f985",
+            "size_bytes": 7782,
+            "mtime_utc": "2026-03-14T02:12:07.671571+00:00",
+            "encoding": "utf-8",
+            "line_count": 181
+          },
+          "apply_stage": {
+            "status": "applied",
+            "message": "Evolution marker inserted into focal method body.",
+            "materialized": true,
+            "changed": true,
+            "method_name": "modifyTagsInSearchIndex",
+            "focal_file_host_path": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\src\\main\\java\\org\\finra\\herd\\service\\helper\\SearchIndexUpdateHelper.java",
+            "before_sha256": "5e39c85be127ed25792b475fb3566bd3b9d16c45ba00c9466f69e46d552cf5e3",
+            "after_sha256": "3df51469549c78e7f6d8c9fb0b0d04e07bab5401521d47f8639003efda9a12be"
+          },
+          "materialized": true,
+          "verification_status": "materialized",
+          "diff_excerpt": "--- focal_before\n+++ focal_after\n@@ -108,6 +108,7 @@\n      */\n     public void modifyTagsInSearchIndex(List<TagEntity> tagEntityList, String modificationType)\n     {\n+        // ATSYNC_EVOLUTION_APPLIED scenario=SCN-42949039_430 operator=ERROR_METADATA_ENRICHMENT approach=regenerative\n         List<Long> tagIds = new ArrayList<>();\n         tagEntityList.forEach(tagEntity -> tagIds.add(tagEntity.getId()));\n         processMessage(jsonHelper.objectToJson(new SearchIndexUpdateDto(MESSAGE_TYPE_TAG_UPDATE, tagIds, modificationType)));"
+        }
+      }
+    }
+  },
+  "validity_status": "VALID",
+  "invalid_reason": "",
+  "validity_eligible_for_scoring": true,
+  "agent_context": {}
+}

@@ -1,0 +1,12 @@
+{
+  "selected_scenario_id": "SCN-42949039_432",
+  "selected_evolution_family": "COLLAB_PROTOCOL",
+  "selection_counts": {
+    "API_TYPE": 2,
+    "COLLAB_PROTOCOL": 2,
+    "EXCEPTION_CONTRACT": 1
+  },
+  "selection_state_path": "C:\\Users\\osart\\ATR_Project\\artifacts\\real_selection_state_v6.json",
+  "runtime_prewarm_enabled": true,
+  "runtime_prewarm_file": "C:\\Users\\osart\\ATR_Project\\artifacts\\runs\\real_sample_after_prewarm\\runtime_prewarm.json"
+}

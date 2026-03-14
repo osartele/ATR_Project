@@ -1,0 +1,4 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Mar 13 23:41:20 UTC 2026
+herd-code-0.176.0-SNAPSHOT.pom>=
+herd-code-0.176.0-SNAPSHOT-tests.jar>=

@@ -1,0 +1,165 @@
+{
+  "run_id": "RUN-SCN-42949039_431-regenerative",
+  "scenario_id": "SCN-42949039_431",
+  "pair_id": "42949039_431",
+  "approach": "regenerative",
+  "evolution_family": "API_TYPE",
+  "attempts_used": 2,
+  "wall_clock_seconds": 1688.875484,
+  "health": {
+    "compile_status": "PASS",
+    "pass_rate": 1.0
+  },
+  "coverage": {
+    "jacoco_delta": 0.0
+  },
+  "mutation": {
+    "pit_delta": 0.0
+  },
+  "quarantined_tests": [
+    "SearchIndexUpdateHelperTest.testModifyTagsInSearchIndexBlankMessage()"
+  ],
+  "gate_context": {
+    "gate_a": {
+      "passed": false,
+      "details": {
+        "compile_ok": true,
+        "impacted_failure_count": 0,
+        "impacted_failures": []
+      }
+    },
+    "gate_b": {
+      "passed": true,
+      "details": {
+        "unimpacted_failure_count": 0,
+        "unimpacted_failures": []
+      }
+    },
+    "gate_c": {
+      "passed": true,
+      "details": {
+        "contract_probes": {
+          "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated": true,
+          "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes": true,
+          "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature": true
+        },
+        "failed_contracts": []
+      }
+    },
+    "overall_valid": false,
+    "raw": {
+      "compile_exit_code": 0,
+      "impacted_failures": [],
+      "unimpacted_failures": [],
+      "contract_probes": {
+        "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated": true,
+        "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes": true,
+        "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature": true
+      }
+    },
+    "runtime": {
+      "mode": "real",
+      "cache_hit": false,
+      "cacheable": false,
+      "details": {
+        "repo_id": "42949039",
+        "module_path": "herd-code/herd-service",
+        "container_environment": {
+          "AWS_REGION": "us-east-1",
+          "AWS_DEFAULT_REGION": "us-east-1",
+          "AWS_EC2_METADATA_DISABLED": "true"
+        },
+        "maven_cache_dir": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2",
+        "bootstrap_marker_file": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_bootstrap_markers\\42949039__herd-code_herd-service__maven_3.9.9-eclipse-temurin-8.ok",
+        "bootstrap_cache_hit": false,
+        "bootstrap_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -T 1C -pl \"herd-code/herd-service\" -am -DskipTests -DskipITs -DfailIfNoTests=false -Dmaven.javadoc.skip=true install"
+        ],
+        "bootstrap_exit_code": 124,
+        "bootstrap_stdout_tail": "WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.\nWARN: Please see http://www.slf4j.org/codes.html#release for an explanation.\nWARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.\nWARN: Please see http://www.slf4j.org/codes.html#release for an explanation.\n",
+        "bootstrap_stderr_tail": "\nTIMEOUT: command exceeded 900 seconds.",
+        "test_selector": "SearchIndexUpdateHelperTest#testModifyTagsInSearchIndexBlankMessage",
+        "test_and_jacoco_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -am -DfailIfNoTests=false -Dmaven.test.failure.ignore=true -Dtest=SearchIndexUpdateHelperTest#testModifyTagsInSearchIndexBlankMessage test org.jacoco:jacoco-maven-plugin:report"
+        ],
+        "test_and_jacoco_exit_code": 0,
+        "test_and_jacoco_stdout_tail": "WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.\nWARN: Please see http://www.slf4j.org/codes.html#release for an explanation.\n[ERROR] There are test failures.\n\nPlease refer to /workspace/repos/42949039/herd-code/herd-service/target/surefire-reports for the individual test results.\nPlease refer to dump files (if any exist) [date]-jvmRun[N].dump, [date].dumpstream and [date]-jvmRun[N].dumpstream.\nThere was an error in the forked process\n[Lorg/finra/herd/model/api/xml/SchemaColumn;\norg.apache.maven.surefire.booter.SurefireBooterForkException: There was an error in the forked process\n[Lorg/finra/herd/model/api/xml/SchemaColumn;\n\tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.fork(ForkStarter.java:673)\n\tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.fork(ForkStarter.java:535)\n\tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.run(ForkStarter.java:280)\n\tat org.apache.maven.plugin.surefire.booterclient.ForkStarter.run(ForkStarter.java:245)\n\tat org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeProvider(AbstractSurefireMojo.java:1124)\n\tat org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeAfterPreconditionsChecked(AbstractSurefireMojo.java:954)\n\tat org.apache.maven.plugin.surefire.AbstractSurefireMojo.execute(AbstractSurefireMojo.java:832)\n\tat org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo(DefaultBuildPluginManager.java:126)\n\tat org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2(MojoExecutor.java:328)\n\tat org.apache.maven.lifecycle.internal.MojoExecutor.doExecute(MojoExecutor.java:316)\n\tat org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:212)\n\tat org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:174)\n\tat org.apache.maven.lifecycle.internal.MojoExecutor.access$000(MojoExecutor.java:75)\n\tat org.apache.maven.lifecycle.internal.MojoExecutor$1.run(MojoExecutor.java:162)\n\tat org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute(DefaultMojosExecutionStrategy.java:39)\n\tat org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:159)\n\tat org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:105)\n\tat org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:73)\n\tat org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build(SingleThreadedBuilder.java:53)\n\tat org.apache.maven.lifecycle.internal.LifecycleStarter.execute(LifecycleStarter.java:118)\n\tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:261)\n\tat org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:173)\n\tat org.apache.maven.DefaultMaven.execute(DefaultMaven.java:101)\n\tat org.apache.maven.cli.MavenCli.execute(MavenCli.java:906)\n\tat org.apache.maven.cli.MavenCli.doMain(MavenCli.java:283)\n\tat org.apache.maven.cli.MavenCli.main(MavenCli.java:206)\n\tat sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:255)\n\tat org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:201)\n\tat org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:361)\n\tat org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:314)\n\n",
+        "test_and_jacoco_stderr_tail": "",
+        "test_phase_passed_for_pit": true,
+        "pit_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -DfailIfNoTests=false -DtargetTests=SearchIndexUpdateHelperTest org.pitest:pitest-maven:mutationCoverage"
+        ],
+        "pit_exit_code": 125,
+        "pit_stdout_tail": "",
+        "pit_stderr_tail": "Skipped PIT because bootstrap failed or test phase had failures/errors.",
+        "surefire_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\surefire-reports",
+        "jacoco_xml": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\site\\jacoco\\jacoco.xml",
+        "pit_reports_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\pit-reports",
+        "surefire_summary": {
+          "tests": 0,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "validity_status": "INVALID_SOURCE_EVOLUTION",
+  "invalid_reason": "Gate A/B failed: source evolution invalid for scoring.",
+  "validity_eligible_for_scoring": false,
+  "agent_context": {}
+}

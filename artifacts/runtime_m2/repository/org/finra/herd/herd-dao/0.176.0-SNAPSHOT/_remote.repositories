@@ -1,0 +1,7 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Mar 13 23:58:59 UTC 2026
+herd-dao-0.176.0-SNAPSHOT-sources.jar>=
+herd-dao-0.176.0-SNAPSHOT.jar>=
+herd-dao-0.176.0-SNAPSHOT.pom>=
+herd-dao-0.176.0-SNAPSHOT-javadoc.jar>=
+herd-dao-0.176.0-SNAPSHOT-tests.jar>=

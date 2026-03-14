@@ -7,6 +7,20 @@ from typing import Any
 
 from .models import GateResult, GateResults, ValidityStatus
 
+NON_BREAKING_EXPECTED_OPERATOR_IDS: set[str] = {
+    "ERROR_METADATA_ENRICHMENT",
+}
+
+
+def gate_a_policy_for_operator(operator_id: str) -> str:
+    if operator_id in NON_BREAKING_EXPECTED_OPERATOR_IDS:
+        return "NON_BREAKING_EXPECTED"
+    return "BREAKING_EXPECTED"
+
+
+def gate_a_requires_impacted_failure(operator_id: str) -> bool:
+    return operator_id not in NON_BREAKING_EXPECTED_OPERATOR_IDS
+
 
 @dataclass(frozen=True)
 class GateContext:
@@ -14,6 +28,8 @@ class GateContext:
     impacted_failures: list[str]
     unimpacted_failures: list[str]
     contract_probes: dict[str, bool]
+    gate_a_policy: str = "BREAKING_EXPECTED"
+    gate_a_requires_impacted_failure: bool = True
 
 
 @dataclass(frozen=True)
@@ -48,12 +64,15 @@ def parse_surefire_failures(report_dir: str | Path) -> list[str]:
 def evaluate_gate_a(context: GateContext) -> GateResult:
     compile_ok = context.compile_exit_code == 0
     impacted_detected = len(context.impacted_failures) > 0
+    requires_impacted = bool(context.gate_a_requires_impacted_failure)
     return GateResult(
-        passed=compile_ok and impacted_detected,
+        passed=compile_ok and (impacted_detected or not requires_impacted),
         details={
             "compile_ok": compile_ok,
             "impacted_failure_count": len(context.impacted_failures),
             "impacted_failures": context.impacted_failures,
+            "gate_a_policy": context.gate_a_policy,
+            "requires_impacted_failure": requires_impacted,
         },
     )
 

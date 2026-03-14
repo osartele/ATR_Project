@@ -1,0 +1,163 @@
+{
+  "run_id": "RUN-SCN-42949039_431-healing",
+  "scenario_id": "SCN-42949039_431",
+  "pair_id": "42949039_431",
+  "approach": "healing",
+  "evolution_family": "API_TYPE",
+  "attempts_used": 2,
+  "wall_clock_seconds": 1027.70618,
+  "health": {
+    "compile_status": "FAIL",
+    "pass_rate": 0.0
+  },
+  "coverage": {
+    "jacoco_delta": 0.0
+  },
+  "mutation": {
+    "pit_delta": 0.0
+  },
+  "quarantined_tests": [],
+  "gate_context": {
+    "gate_a": {
+      "passed": false,
+      "details": {
+        "compile_ok": false,
+        "impacted_failure_count": 0,
+        "impacted_failures": []
+      }
+    },
+    "gate_b": {
+      "passed": true,
+      "details": {
+        "unimpacted_failure_count": 0,
+        "unimpacted_failures": []
+      }
+    },
+    "gate_c": {
+      "passed": true,
+      "details": {
+        "contract_probes": {
+          "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated": true,
+          "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes": true,
+          "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature": true
+        },
+        "failed_contracts": []
+      }
+    },
+    "overall_valid": false,
+    "raw": {
+      "compile_exit_code": 143,
+      "impacted_failures": [],
+      "unimpacted_failures": [],
+      "contract_probes": {
+        "SIGNATURE_ARITY_SHIFT.legacy_entrypoint_deprecated": true,
+        "SIGNATURE_ARITY_SHIFT.new_arity_entrypoint_executes": true,
+        "SIGNATURE_ARITY_SHIFT.main_callsites_use_new_signature": true
+      }
+    },
+    "runtime": {
+      "mode": "real",
+      "cache_hit": false,
+      "cacheable": false,
+      "details": {
+        "repo_id": "42949039",
+        "module_path": "herd-code/herd-service",
+        "container_environment": {
+          "AWS_REGION": "us-east-1",
+          "AWS_DEFAULT_REGION": "us-east-1",
+          "AWS_EC2_METADATA_DISABLED": "true"
+        },
+        "maven_cache_dir": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2",
+        "bootstrap_marker_file": "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_bootstrap_markers\\42949039__herd-code_herd-service__maven_3.9.9-eclipse-temurin-8.ok",
+        "bootstrap_cache_hit": false,
+        "bootstrap_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -T 1C -pl \"herd-code/herd-service\" -am -DskipTests -DskipITs -DfailIfNoTests=false -Dmaven.javadoc.skip=true install"
+        ],
+        "bootstrap_exit_code": 124,
+        "bootstrap_stdout_tail": "WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.\nWARN: Please see http://www.slf4j.org/codes.html#release for an explanation.\nWARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.\nWARN: Please see http://www.slf4j.org/codes.html#release for an explanation.\n",
+        "bootstrap_stderr_tail": "\nTIMEOUT: command exceeded 900 seconds.",
+        "test_selector": "SearchIndexUpdateHelperTest#testModifyTagsInSearchIndexBlankMessage",
+        "test_and_jacoco_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -am -DfailIfNoTests=false -Dmaven.test.failure.ignore=true -Dtest=SearchIndexUpdateHelperTest#testModifyTagsInSearchIndexBlankMessage test org.jacoco:jacoco-maven-plugin:report"
+        ],
+        "test_and_jacoco_exit_code": 143,
+        "test_and_jacoco_stdout_tail": "WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.\nWARN: Please see http://www.slf4j.org/codes.html#release for an explanation.\n",
+        "test_and_jacoco_stderr_tail": "",
+        "test_phase_passed_for_pit": false,
+        "pit_command": [
+          "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+          "run",
+          "--rm",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project:/workspace",
+          "-v",
+          "C:\\Users\\osart\\ATR_Project\\artifacts\\runtime_m2:/root/.m2",
+          "-e",
+          "AWS_DEFAULT_REGION=us-east-1",
+          "-e",
+          "AWS_EC2_METADATA_DISABLED=true",
+          "-e",
+          "AWS_REGION=us-east-1",
+          "-w",
+          "/workspace/repos/42949039",
+          "maven:3.9.9-eclipse-temurin-8",
+          "bash",
+          "-lc",
+          "mvn -q -pl \"herd-code/herd-service\" -DfailIfNoTests=false -DtargetTests=SearchIndexUpdateHelperTest org.pitest:pitest-maven:mutationCoverage"
+        ],
+        "pit_exit_code": 125,
+        "pit_stdout_tail": "",
+        "pit_stderr_tail": "Skipped PIT because bootstrap failed or test phase had failures/errors.",
+        "surefire_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\surefire-reports",
+        "jacoco_xml": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\site\\jacoco\\jacoco.xml",
+        "pit_reports_dir": "C:\\Users\\osart\\ATR_Project\\repos\\42949039\\herd-code\\herd-service\\target\\pit-reports",
+        "surefire_summary": {
+          "tests": 0,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "validity_status": "INVALID_SOURCE_EVOLUTION",
+  "invalid_reason": "Gate A/B failed: source evolution invalid for scoring.",
+  "validity_eligible_for_scoring": false,
+  "agent_context": {}
+}

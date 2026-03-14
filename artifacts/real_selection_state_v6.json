@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "API_TYPE": 3,
+    "COLLAB_PROTOCOL": 3,
+    "EXCEPTION_CONTRACT": 2
+  },
+  "used_scenarios": [
+    "SCN-42949039_429",
+    "SCN-42949039_43",
+    "SCN-42949039_430",
+    "SCN-42949039_431",
+    "SCN-42949039_432",
+    "SCN-42949039_433",
+    "SCN-42949039_434",
+    "SCN-42949039_435"
+  ],
+  "samples": [
+    {
+      "timestamp_utc": "2026-03-13T20:17:03.293285+00:00",
+      "scenario_id": "SCN-42949039_429",
+      "evolution_family": "API_TYPE"
+    },
+    {
+      "timestamp_utc": "2026-03-13T21:51:09.547338+00:00",
+      "scenario_id": "SCN-42949039_43",
+      "evolution_family": "COLLAB_PROTOCOL"
+    },
+    {
+      "timestamp_utc": "2026-03-13T22:13:07.876695+00:00",
+      "scenario_id": "SCN-42949039_430",
+      "evolution_family": "EXCEPTION_CONTRACT"
+    },
+    {
+      "timestamp_utc": "2026-03-13T22:40:12.385914+00:00",
+      "scenario_id": "SCN-42949039_431",
+      "evolution_family": "API_TYPE"
+    },
+    {
+      "timestamp_utc": "2026-03-13T22:49:12.909034+00:00",
+      "scenario_id": "SCN-42949039_432",
+      "evolution_family": "COLLAB_PROTOCOL"
+    },
+    {
+      "timestamp_utc": "2026-03-14T00:07:10.224749+00:00",
+      "scenario_id": "SCN-42949039_433",
+      "evolution_family": "EXCEPTION_CONTRACT"
+    },
+    {
+      "timestamp_utc": "2026-03-14T01:57:49.416830+00:00",
+      "scenario_id": "SCN-42949039_434",
+      "evolution_family": "API_TYPE"
+    },
+    {
+      "timestamp_utc": "2026-03-14T02:53:01.510597+00:00",
+      "scenario_id": "SCN-42949039_435",
+      "evolution_family": "COLLAB_PROTOCOL"
+    }
+  ]
+}

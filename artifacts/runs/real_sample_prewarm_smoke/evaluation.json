@@ -1,0 +1,39 @@
+{
+  "comparative_results_valid_only": {
+    "total_valid_runs": 0,
+    "approaches": {}
+  },
+  "excluded_invalid_scenarios": {
+    "count": 2,
+    "invalid_reason_counts": {
+      "Gate A/B failed: source evolution invalid for scoring.": 2
+    },
+    "runs": [
+      {
+        "run_id": "RUN-SCN-42949039_430-healing",
+        "scenario_id": "SCN-42949039_430",
+        "approach": "healing",
+        "validity_status": "INVALID_SOURCE_EVOLUTION",
+        "invalid_reason": "Gate A/B failed: source evolution invalid for scoring."
+      },
+      {
+        "run_id": "RUN-SCN-42949039_430-regenerative",
+        "scenario_id": "SCN-42949039_430",
+        "approach": "regenerative",
+        "validity_status": "INVALID_SOURCE_EVOLUTION",
+        "invalid_reason": "Gate A/B failed: source evolution invalid for scoring."
+      }
+    ]
+  },
+  "integrity_tables": {
+    "gate_pass_rates_by_family": {
+      "EXCEPTION_CONTRACT": {
+        "total_runs": 2,
+        "gate_a_pass_rate": 0.0,
+        "gate_b_pass_rate": 1.0,
+        "gate_c_pass_rate": 1.0
+      }
+    },
+    "total_runs": 2
+  }
+}

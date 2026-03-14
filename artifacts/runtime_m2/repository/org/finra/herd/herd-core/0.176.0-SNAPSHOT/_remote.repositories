@@ -1,0 +1,7 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Mar 13 23:54:37 UTC 2026
+herd-core-0.176.0-SNAPSHOT.jar>=
+herd-core-0.176.0-SNAPSHOT-tests.jar>=
+herd-core-0.176.0-SNAPSHOT-javadoc.jar>=
+herd-core-0.176.0-SNAPSHOT.pom>=
+herd-core-0.176.0-SNAPSHOT-sources.jar>=
